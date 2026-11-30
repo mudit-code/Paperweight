@@ -20,6 +20,7 @@ import type { StoredScanDoc } from '../../tools/scanner/scans-db';
 import { PWAUpdateToast } from '../ui/PWAUpdateToast';
 import { PdfViewerModal } from '../ui/PdfViewerModal';
 import { ImageGalleryModal, type GalleryItem } from '../ui/ImageGalleryModal';
+import { OnlineAppRecommendation } from '../ui/OnlineAppRecommendation';
 import type { DesktopIncomingFile } from '../../vite-env';
 import { FEATURE_FLAGS } from '../../core/config/feature-flags';
 
@@ -1331,6 +1332,13 @@ export const AppShell: React.FC = () => {
                   onViewFile={handleViewFile}
                   onViewImages={handleViewImages}
                 />
+              </div>
+            )}
+
+            {/* Online Mode: Post-processing recommendation to download the standalone app */}
+            {isOnlineMode && Boolean(result) && (
+              <div className="w-full max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 py-3 shrink-0 animate-in fade-in">
+                <OnlineAppRecommendation />
               </div>
             )}
           </main>

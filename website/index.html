@@ -7,6 +7,7 @@
   <meta name="description" content="Scan, compress, resize, merge and convert PDFs and photos. Everything runs on your phone or PC, with no cloud and no sign-up.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/gsap.min.js"></script>
   <script>
     (function () {
       var saved = null;
@@ -431,10 +432,10 @@ main {
 }
 
 .hero-title {
-  font-size: 64px;
+  font-size: 68px;
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   color: var(--text-main);
   margin: 14px 0 0 0;
 }
@@ -457,123 +458,1209 @@ main {
   display: block;
 }
 
-.hero-subtitle {
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--text-body);
-  max-width: 460px;
+.hero-subtext-block {
   margin: 24px 0 0 0;
+  max-width: 520px;
+  min-height: 104px;
+}
+
+.subtext-services-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.subtext-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  box-sizing: border-box;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.subtext-pill:hover {
+  color: var(--text-main);
+  border-color: var(--border-button);
+}
+
+.subtext-pill:focus {
+  outline: none;
+}
+
+.subtext-pill:focus-visible {
+  outline: 2px solid var(--gold-accent);
+  outline-offset: 2px;
+}
+
+.subtext-pill:not(.active):focus,
+.subtext-pill:not(.active):focus-visible {
+  outline: none !important;
+}
+
+.subtext-pill.active {
+  background: var(--gold-accent);
+  color: var(--text-on-gold);
+  border-color: var(--gold-accent);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(242, 207, 69, 0.28);
+}
+
+.hero-subtitle {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-body);
+  max-width: 480px;
+  margin: 20px 0 0 0;
 }
 
 .hero-cta-group {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
-/* Hero Widget: Compress Card */
-.hero-widget-wrap {
+/* Hero Stage Column & Typing Heading Above Card */
+.hero-stage-column {
   display: flex;
-  justify-content: flex-end;
-}
-
-.compress-card {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  max-width: 440px;
-  background: var(--bg-card);
-  border-radius: 24px;
-  padding: 30px 34px;
-  box-shadow: var(--card-shadow);
-  border: 1px solid var(--border-hairline);
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  max-width: 480px;
+  justify-self: center;
 }
 
-.card-top-row {
+.hero-card-header {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  margin-bottom: 20px;
+  min-height: 48px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 
-.card-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.card-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--status-green);
-  display: inline-block;
-  box-shadow: 0 0 6px var(--status-green);
-}
-
-.status-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-}
-
-.card-file-info {
-  margin-top: 22px;
-}
-
-.card-filename {
-  font-size: 20px;
+.hero-card-heading {
+  font-family: var(--font-sans);
+  font-size: 22px;
   font-weight: 700;
   color: var(--text-main);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
 }
 
-.card-filesize {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  color: var(--text-muted);
-  margin-top: 6px;
+.typing-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  font-weight: 400;
+  color: var(--text-main);
+  opacity: 1;
+  animation: cursorBlink 0.75s step-start infinite;
 }
 
-.card-progress-track {
+.hero-mobile-typing-subtext {
+  display: none;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Hero Widget: Service Cards Showcase (GPU Grid Stacking Context) */
+.hero-widget-wrap {
+  display: grid;
+  grid-template-areas: "hero-card";
+  justify-items: center;
+  align-items: center;
+  justify-self: center;
+  align-self: center;
   width: 100%;
-  height: 9px;
-  background: var(--progress-track);
-  border-radius: 4.5px;
-  overflow: hidden;
-  margin: 22px 0 16px 0;
+  max-width: 480px;
+  min-height: 334px;
+  position: relative;
 }
 
-.card-progress-fill {
-  height: 100%;
-  background: var(--gold-accent);
-  border-radius: 4.5px;
+/* Service Preview Card Base */
+.service-preview-card {
+  grid-area: hero-card;
+  width: 100%;
+  max-width: 480px;
+  height: 382px;
+  box-sizing: border-box;
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-hairline);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.97) translate3d(0, 6px, 0);
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease;
+  will-change: transform, opacity;
 }
 
-.card-bottom-row {
+.hero-widget-wrap .service-preview-card {
+  height: 334px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 28px;
+  transition: none !important;
+}
+
+/* In features section, all cards are visible and animated via GSAP */
+.features-section .service-preview-card {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: none;
+  height: auto;
+}
+
+.features-section .spc-stage {
+  margin-top: 28px;
+}
+
+/* Hero active card */
+.hero-widget-wrap .service-preview-card.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1) translate3d(0, 0, 0);
+  z-index: 2;
+  transition: none !important;
+}
+
+/* Hero card leaving transition */
+.hero-widget-wrap .service-preview-card.card-leaving {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: scale(0.98) translate3d(0, -6px, 0) !important;
+  z-index: 1 !important;
+  transition: none !important;
+}
+
+/* All showcase cards (hero and features) are driven deterministically by GSAP timeline engine */
+.hero-widget-wrap .service-preview-card,
+.hero-widget-wrap .service-preview-card *,
+.features-section .service-preview-card,
+.features-section .service-preview-card * {
+  animation: none !important;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   Internal Card Animations (GPU Accelerated, Zero Shiver)
+   ========================================================================== */
+
+/* Universal Stat and Highlight Pop */
+@keyframes badgePopCalm {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; text-shadow: 0 0 10px rgba(242, 207, 69, 0.6); }
+  100% { opacity: 1; }
+}
+
+/* --- Card 1: PDF Compression Dynamic Animations --- */
+.hero-widget-wrap .service-preview-card[data-card="compress"].active .spc-col:first-child .spc-sheet-stack {
+  animation: stackHeavyPresence 2.4s ease 0.1s 1 forwards;
+}
+@keyframes stackHeavyPresence {
+  0% { transform: scale(1.02); }
+  50% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="compress"].active .spc-arrow {
+  animation: arrowCompressJet 2.2s cubic-bezier(0.34, 1.3, 0.64, 1) 0.4s 1 forwards;
+}
+@keyframes arrowCompressJet {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.5; }
+  45% { transform: translate3d(7px, 0, 0) scale(1.35); opacity: 1; color: var(--gold-accent); filter: drop-shadow(0 0 10px rgba(242, 207, 69, 0.9)); }
+  75% { transform: translate3d(2px, 0, 0) scale(1.05); opacity: 0.9; color: var(--gold-accent); }
+  100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.8; }
+}
+
+/* Compression Laser Beam Sweep across right compressed document */
+.hero-widget-wrap .service-preview-card[data-card="compress"].active .spc-col:last-child .spc-doc-sheet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.5px;
+  background: #f2cf45;
+  box-shadow: 0 0 12px #f2cf45, 0 0 24px rgba(242, 207, 69, 0.9);
+  opacity: 0;
+  z-index: 15;
+  pointer-events: none;
+  animation: compressBeamSweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.55s 1 forwards;
+  will-change: transform, opacity;
+}
+@keyframes compressBeamSweep {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(0, 155px, 0); opacity: 0; }
+}
+
+/* Mechanical/Digital Compression Crunch (Squash & Stretch impact) */
+.hero-widget-wrap .service-preview-card[data-card="compress"].active .spc-col:last-child .spc-doc-sheet {
+  animation: compressSquashCrunch 2.2s cubic-bezier(0.2, 0.9, 0.3, 1) 0.45s 1 both;
+  will-change: transform, box-shadow;
+}
+@keyframes compressSquashCrunch {
+  0% {
+    opacity: 0.3;
+    transform: scale(1.06, 1.08) translate3d(0, 6px, 0);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  38% {
+    opacity: 0.85;
+    transform: scale(1.02, 1.02) translate3d(0, 2px, 0);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.93, 0.91) translate3d(0, -2px, 0);
+    box-shadow: 0 0 26px rgba(242, 207, 69, 0.6), 0 12px 28px rgba(0, 0, 0, 0.3);
+  }
+  78% {
+    transform: scale(1.02, 1.01) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1) translate3d(0, 0, 0);
+    box-shadow: 0 0 14px rgba(242, 207, 69, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* Internal wireframe lines pack tightly and sharpen */
+.hero-widget-wrap .service-preview-card[data-card="compress"].active .spc-col:last-child .doc-wire-block {
+  animation: wireframeCondense 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s 1 both;
+}
+@keyframes wireframeCondense {
+  0% { opacity: 0.3; transform: scaleY(1.3); }
+  60% { opacity: 1; transform: scaleY(0.9); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* 1.98 MB metric pop */
+.hero-widget-wrap .service-preview-card[data-card="compress"].active .spc-value-highlight {
+  animation: valueCrunchPop 1.8s cubic-bezier(0.34, 1.45, 0.64, 1) 1.15s 1 forwards;
+  display: inline-block;
+}
+@keyframes valueCrunchPop {
+  0% { transform: scale(0.85); opacity: 0.4; }
+  60% { transform: scale(1.22); opacity: 1; color: var(--gold-accent); text-shadow: 0 0 14px rgba(242, 207, 69, 0.8); }
+  100% { transform: scale(1); opacity: 1; color: var(--gold-accent); }
+}
+
+/* 84% smaller stat badge energetic impact */
+.hero-widget-wrap .service-preview-card[data-card="compress"].active .spc-stat-highlight {
+  animation: badgeImpactPop 1.8s cubic-bezier(0.34, 1.45, 0.64, 1) 1.35s 1 forwards;
+  display: inline-block;
+}
+@keyframes badgeImpactPop {
+  0% { transform: scale(0.75); opacity: 0.3; }
+  60% { transform: scale(1.25); opacity: 1; text-shadow: 0 0 16px rgba(242, 207, 69, 0.9); }
+  100% { transform: scale(1); opacity: 1; text-shadow: 0 0 4px rgba(242, 207, 69, 0.3); }
+}
+
+/* --- Card 2: Scan to PDF Animations --- */
+.compress-laser-beam,
+.scan-laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.5px;
+  background: #f2cf45;
+  box-shadow: 0 0 10px #f2cf45, 0 0 20px rgba(242, 207, 69, 0.8);
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero-widget-wrap .service-preview-card[data-card="scan"].active .scan-laser-beam {
+  animation: laserSweepGPU 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s 1 forwards;
+}
+@keyframes laserSweepGPU {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate3d(0, 155px, 0); opacity: 0; }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="scan"].active .spc-col:last-child .spc-doc-sheet {
+  animation: cleanPdfReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s 1 both;
+}
+@keyframes cleanPdfReveal {
+  0% { opacity: 0.35; transform: translate3d(0, 4px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="scan"].active .spc-stat-highlight {
+  animation: badgePopCalm 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.8s 1 forwards;
+}
+
+/* --- Card 3: Resize Dynamic Animations --- */
+.crop-grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(to right, transparent 33%, rgba(242, 207, 69, 0.25) 33%, rgba(242, 207, 69, 0.25) 34%, transparent 34%, transparent 66%, rgba(242, 207, 69, 0.25) 66%, rgba(242, 207, 69, 0.25) 67%, transparent 67%),
+    linear-gradient(to bottom, transparent 33%, rgba(242, 207, 69, 0.25) 33%, rgba(242, 207, 69, 0.25) 34%, transparent 34%, transparent 66%, rgba(242, 207, 69, 0.25) 66%, rgba(242, 207, 69, 0.25) 67%, transparent 67%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .crop-overlay-box {
+  animation: cropBoxDynamicSnap 2.2s cubic-bezier(0.34, 1.35, 0.64, 1) 0.35s 1 forwards;
+  will-change: transform, box-shadow;
+}
+@keyframes cropBoxDynamicSnap {
+  0% {
+    transform: scale(1.22, 0.72) translate3d(0, 6px, 0);
+    box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.4);
+    border-color: rgba(242, 207, 69, 0.45);
+  }
+  30% {
+    transform: scale(1.22, 0.72) translate3d(0, 6px, 0);
+    box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.4);
+  }
+  75% {
+    transform: scale(0.97, 0.97) translate3d(0, 0, 0);
+    box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.65), 0 0 16px rgba(242, 207, 69, 0.6);
+    border-color: #f2cf45;
+  }
+  100% {
+    transform: scale(1, 1) translate3d(0, 0, 0);
+    box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.65), 0 0 12px rgba(242, 207, 69, 0.4);
+    border-color: #f2cf45;
+  }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .crop-handle {
+  animation: cropHandleSnap 2.2s cubic-bezier(0.34, 1.35, 0.64, 1) 0.35s 1 forwards;
+}
+@keyframes cropHandleSnap {
+  0%, 30% { transform: scale(1.4); background: #ffffff; }
+  75% { transform: scale(0.9); background: #f2cf45; }
+  100% { transform: scale(1); background: #f2cf45; }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .crop-grid-lines {
+  animation: cropGridPulse 2.2s ease 0.4s 1 forwards;
+}
+@keyframes cropGridPulse {
+  0%, 25% { opacity: 0; }
+  55%, 85% { opacity: 1; }
+  100% { opacity: 0.65; }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .crop-dim-tag {
+  animation: cropTagBounce 2.2s cubic-bezier(0.34, 1.4, 0.64, 1) 0.35s 1 forwards;
+}
+@keyframes cropTagBounce {
+  0%, 30% { transform: translate3d(-50%, 0, 0) scale(0.9); opacity: 0.7; }
+  75% { transform: translate3d(-50%, 0, 0) scale(1.18); opacity: 1; box-shadow: 0 0 10px #f2cf45; }
+  100% { transform: translate3d(-50%, 0, 0) scale(1); opacity: 1; }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .spc-arrow {
+  animation: arrowCropGlide 2s ease-in-out infinite;
+}
+@keyframes arrowCropGlide {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.5; }
+  50% { transform: translate3d(4px, 0, 0) scale(1.2); opacity: 1; color: var(--gold-accent); }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .spc-photo-cropped {
+  animation: croppedFrameZoom 2.0s cubic-bezier(0.16, 1, 0.3, 1) 1.2s 1 both;
+  will-change: transform, box-shadow;
+}
+@keyframes croppedFrameZoom {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.88);
+    box-shadow: 0 0 0 rgba(242, 207, 69, 0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(242, 207, 69, 0.5), 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 14px rgba(242, 207, 69, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .crop-ratio-badge {
+  animation: badgeSlideIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s 1 both;
+}
+@keyframes badgeSlideIn {
+  0% { transform: translate3d(8px, -4px, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .spc-value-highlight,
+.hero-widget-wrap .service-preview-card[data-card="resize"].active .spc-stat-highlight {
+  animation: badgePopCalm 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.6s 1 forwards;
+}
+
+/* --- Card 4: Merge Dynamic Animations (Driven deterministically by GSAP timeline engine) --- */
+.hero-widget-wrap .service-preview-card[data-card="merge"] .sheet-1,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .sheet-2,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .sheet-3,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .spc-arrow,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .spc-doc-merged,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .slice-blue,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .slice-green,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .slice-gold,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .doc-merged-stamp,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .spc-value-highlight,
+.hero-widget-wrap .service-preview-card[data-card="merge"] .spc-stat-highlight {
+  animation: none !important;
+  will-change: transform, opacity;
+}
+
+/* --- Card 5: Convert Dynamic Animations --- */
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .cb-1 {
+  animation: barRiseSeq 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s 1 both;
+}
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .cb-2 {
+  animation: barRiseSeq 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s 1 both;
+}
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .cb-3 {
+  animation: barRiseSeq 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s 1 both;
+}
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .cb-4 {
+  animation: barRiseSeq 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s 1 both;
+}
+@keyframes barRiseSeq {
+  0% { transform: scaleY(0.1); transform-origin: bottom; opacity: 0.2; }
+  100% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .spc-arrow {
+  animation: arrowConvertSpinFast 1.8s cubic-bezier(0.34, 1.25, 0.64, 1) 0.7s 1;
+}
+@keyframes arrowConvertSpinFast {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.3); color: var(--gold-accent); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .tile-back {
+  animation: tileBackFanOut 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.0s 1 both;
+  will-change: transform, opacity;
+}
+@keyframes tileBackFanOut {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.2; }
+  60% { transform: translate3d(18px, -12px, 0) rotate(9deg); opacity: 0.9; }
+  100% { transform: translate3d(14px, -10px, 0) rotate(7deg); opacity: 0.85; }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .tile-front {
+  animation: tileFrontPopOut 2.2s cubic-bezier(0.16, 1, 0.3, 1) 1.0s 1 both;
+  will-change: transform, opacity, box-shadow;
+}
+@keyframes tileFrontPopOut {
+  0% {
+    transform: translate3d(10px, 10px, 0) scale(0.85);
+    opacity: 0.2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  60% {
+    transform: translate3d(-6px, 6px, 0) scale(1.04) rotate(-2deg);
+    opacity: 1;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.32), 0 0 18px rgba(242, 207, 69, 0.45);
+  }
+  100% {
+    transform: translate3d(-4px, 4px, 0) scale(1) rotate(-1.5deg);
+    opacity: 1;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.26), 0 0 12px rgba(242, 207, 69, 0.3);
+  }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .img-ext-badge {
+  animation: badgeGlow 1.6s ease 1.3s 1 forwards;
+}
+@keyframes badgeGlow {
+  0% { background: #3b82f6; }
+  50% { background: var(--gold-accent); color: #111113; box-shadow: 0 0 10px rgba(242, 207, 69, 0.8); }
+  100% { background: #3b82f6; color: #ffffff; }
+}
+
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .spc-value-highlight,
+.hero-widget-wrap .service-preview-card[data-card="convert"].active .spc-stat-highlight {
+  animation: badgePopCalm 1.6s cubic-bezier(0.16, 1, 0.3, 1) 1.8s 1 forwards;
+}
+
+/* Document Wireframe Elements (Minimal branding graphics) */
+.doc-wire-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 2px 2px 2px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.doc-wire-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+}
+.doc-wire-block {
+  height: 3.5px;
+  background: #e2dfd7;
+  border-radius: 2px;
+}
+:root[data-theme="dark"] .doc-wire-block {
+  background: #36363c;
+}
+.spc-doc-sheet .doc-wire-block {
+  background: #e2dfd7;
+}
+.doc-wire-block.w-full { width: 100%; }
+.doc-wire-block.w-85 { width: 85%; }
+.doc-wire-block.w-70 { width: 70%; }
+.doc-wire-block.w-60 { width: 60%; }
+.doc-wire-block.w-50 { width: 50%; }
+.doc-wire-block.w-45 { width: 45%; }
+.doc-wire-block.w-40 { width: 40%; }
+.doc-wire-block.w-35 { width: 35%; }
+.doc-wire-block.w-30 { width: 30%; }
+.doc-wire-block.w-25 { width: 25%; }
+.doc-wire-block.w-20 { width: 20%; }
+.doc-wire-block.gold { background: var(--gold-accent); opacity: 0.85; }
+.doc-wire-block.dark { background: #111113; opacity: 0.8; }
+.doc-wire-divider {
+  height: 1px;
+  background: #e6e3da;
+  margin: 3px 0;
+  width: 100%;
+}
+.doc-wire-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #c8c5bc;
+  padding-top: 4px;
+  margin-top: 3px;
+  width: 100%;
+}
+.receipt-brand-line {
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #111;
+  text-align: center;
+  margin-bottom: 3px;
+}
+.receipt-divider-dash {
+  border-top: 0.5px dashed #bbb;
+  margin: 3px 0;
+  width: 100%;
+}
+.receipt-wire-lines .doc-wire-block {
+  background: #d5d1c6;
+}
+.invoice-header-bar {
+  background: #111113;
+  color: #ffffff;
+}
+.invoice-header-bar .doc-bank-brand,
+.invoice-header-bar .doc-bank-type {
+  color: #ffffff;
+}
+
+/* Card Header */
+.spc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.spc-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spc-icon {
+  color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.spc-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.015em;
+}
+
+.spc-badge {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.spc-subtitle {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  margin-bottom: 4px;
+}
+
+/* Card Stage (Comparison) */
+.spc-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 20px 0;
+}
+
+.spc-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.spc-arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0.8;
+  padding: 0 4px;
+}
+
+.spc-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.spc-value {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 2px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.spc-value-highlight {
+  color: var(--gold-accent);
+}
+
+/* Card Footer */
+.spc-footer {
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.spc-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.spc-lock-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.spc-stat-highlight {
+  font-weight: 700;
+  color: var(--gold-accent);
   font-size: 14.5px;
 }
 
-.stat-highlight {
-  font-weight: 600;
-  color: var(--text-main);
+/* Document & Visual Sheet Elements */
+.spc-sheet-stack {
+  position: relative;
+  width: 138px;
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.stat-caption {
-  color: var(--text-muted);
+.spc-sheet-bg {
+  position: absolute;
+  width: 132px;
+  height: 164px;
+  background: #e4e2dc;
+  border-radius: 6px;
+  transform: rotate(-3deg) translate(-2px, -2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] .spc-sheet-bg {
+  background: #2a2a2e;
+  border: 1px solid #38383e;
+}
+
+.spc-doc-sheet {
+  position: relative;
+  width: 132px;
+  height: 164px;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 8px 8.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  color: #1a1a18;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-header-bar {
+  background: #f2cf45;
+  border-radius: 2.5px;
+  padding: 2.5px 4.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4.5px;
+}
+
+.doc-bank-brand {
+  font-size: 6.8px;
+  font-weight: 800;
+  color: #111113;
+  letter-spacing: -0.01em;
+}
+
+.doc-bank-type {
+  font-size: 5.2px;
+  font-weight: 600;
+  color: #111113;
+}
+
+.doc-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 4.8px;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+.doc-meta-period {
+  font-size: 4.6px;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.doc-table {
+  width: 100%;
+  border-top: 0.5px solid #e0ded9;
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-tr {
+  display: flex;
+  justify-content: space-between;
+  font-size: 4.4px;
+  line-height: 1.35;
+  padding: 1.5px 0;
+  border-bottom: 0.5px solid #f2f0eb;
+  color: #333;
+}
+
+.doc-tr span:nth-child(1) { width: 22px; }
+.doc-tr span:nth-child(2) { flex: 1; text-align: left; padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-tr span:nth-child(3) { width: 34px; text-align: right; font-weight: 600; }
+
+.doc-th {
+  font-weight: 700;
+  color: #111;
+  border-bottom: 0.75px solid #ccc;
+  padding-bottom: 1.5px;
+}
+
+.doc-total {
+  font-weight: 700;
+  border-top: 0.75px solid #bbb;
+  border-bottom: none;
+  padding-top: 2px;
+  margin-top: 1px;
+  color: #111;
+}
+
+/* Service 2: Scan to PDF elements */
+.spc-camera-photo {
+  width: 132px;
+  height: 164px;
+  background: #18181b;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2a2a2e;
+}
+
+.camera-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: #f2cf45;
+  border-style: solid;
+  pointer-events: none;
+}
+.corner-tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+.receipt-skewed {
+  width: 98px;
+  background: #faf8f3;
+  border-radius: 3px;
+  padding: 6px 7px;
+  transform: rotate(-6deg) skew(-2deg, 1deg);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  color: #222;
+  font-family: monospace;
+}
+.receipt-title { font-size: 6.2px; font-weight: 700; text-align: center; letter-spacing: 0.05em; color: #111; }
+.receipt-date { font-size: 4.4px; color: #666; text-align: center; margin-bottom: 4px; border-bottom: 0.5px dashed #ccc; padding-bottom: 2px; }
+.receipt-items div { display: flex; justify-content: space-between; font-size: 4.4px; line-height: 1.4; color: #333; }
+.receipt-total { border-top: 0.5px dashed #aaa; margin-top: 2px; padding-top: 2px; font-weight: 700; color: #111; }
+
+.doc-pdf-badge-tag {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #e74c3c;
+  color: #ffffff;
+  font-size: 5.5px;
+  font-weight: 800;
+  padding: 1.5px 4px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+.receipt-clean {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.receipt-title-clean { font-size: 6.8px; font-weight: 800; color: #111; }
+.receipt-date-clean { font-size: 4.8px; color: #666; margin-bottom: 4px; }
+.receipt-divider { height: 0.5px; background: #e0ded9; margin-bottom: 4px; }
+.receipt-barcode { font-size: 6px; letter-spacing: 2px; color: #444; margin-top: auto; text-align: center; font-family: monospace; }
+
+/* Service 3: Resize elements */
+.spc-photo-original {
+  width: 132px;
+  height: 164px;
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #334155;
+}
+.photo-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.person-head {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f2cf45;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.person-body {
+  width: 48px;
+  height: 38px;
+  border-radius: 24px 24px 4px 4px;
+  background: #64748b;
+  margin-top: 3px;
+}
+.crop-overlay-box {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  top: 26px;
+  left: 25px;
+  border: 1.5px dashed #f2cf45;
+  box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.crop-handle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #f2cf45;
+  border-radius: 1px;
+}
+.ch-tl { top: -3px; left: -3px; }
+.ch-tr { top: -3px; right: -3px; }
+.ch-bl { bottom: -3px; left: -3px; }
+.ch-br { bottom: -3px; right: -3px; }
+.crop-dim-tag {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 5px;
+  font-family: monospace;
+  background: #f2cf45;
+  color: #111;
+  font-weight: 700;
+  padding: 1px 3px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.spc-photo-cropped {
+  width: 132px;
+  height: 164px;
+  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #334155;
+}
+.person-head-framed {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f2cf45;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+.person-body-framed {
+  width: 68px;
+  height: 52px;
+  border-radius: 34px 34px 4px 4px;
+  background: #64748b;
+  margin-top: 4px;
+}
+.crop-ratio-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(242, 207, 69, 0.2);
+  color: #f2cf45;
+  border: 0.5px solid #f2cf45;
+  font-size: 5.5px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* Service 4: Merge elements */
+.spc-merge-source-stack {
+  position: relative;
+}
+.mini-file-sheet {
+  position: absolute;
+  width: 104px;
+  height: 68px;
+  background: #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+}
+.sheet-1 { top: 12px; left: 8px; transform: rotate(-4deg); z-index: 1; }
+.sheet-2 { top: 48px; left: 16px; transform: rotate(2deg); z-index: 2; }
+.sheet-3 { top: 84px; left: 10px; transform: rotate(-2deg); z-index: 3; }
+.sheet-badge-contract { font-size: 5px; font-weight: 800; color: #2563eb; background: #dbeafe; padding: 1px 3px; border-radius: 2px; align-self: flex-start; }
+.sheet-badge-appendix { font-size: 5px; font-weight: 800; color: #059669; background: #d1fae5; padding: 1px 3px; border-radius: 2px; align-self: flex-start; }
+.sheet-badge-id { font-size: 5px; font-weight: 800; color: #d97706; background: #fef3c7; padding: 1px 3px; border-radius: 2px; align-self: flex-start; }
+.sheet-text-lines, .sheet-table-lines, .sheet-avatar-line {
+  height: 2px;
+  background: #e2e8f0;
+  border-radius: 1px;
+  margin-top: 4px;
+  box-shadow: 0 4px 0 #e2e8f0, 0 8px 0 #e2e8f0;
+}
+.spc-doc-merged {
+  border-left: 5px solid #111113;
+}
+.doc-merged-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.doc-merged-title { font-size: 6.8px; font-weight: 800; color: #111; }
+.doc-page-count { font-size: 5px; font-weight: 700; background: #f2cf45; color: #111; padding: 1px 3.5px; border-radius: 2px; }
+.merged-preview-slices {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+  margin-top: 6px;
+}
+.slice-item {
+  height: 18px;
+  border-radius: 2.5px;
+  border-left: 3px solid transparent;
+  background: #f8fafc;
+  box-shadow: inset 0 0 0 0.5px #e2e8f0;
+}
+.slice-blue { border-left-color: #2563eb; }
+.slice-green { border-left-color: #059669; }
+.slice-gold { border-left-color: #d97706; }
+.doc-merged-stamp {
+  font-size: 5.5px;
+  font-weight: 900;
+  color: #059669;
+  border: 1px solid #059669;
+  padding: 1.5px 4px;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+/* Service 5: Convert elements */
+.doc-pdf-red { background: #dc2626; }
+.slide-title { font-size: 6.8px; font-weight: 800; color: #111; margin-bottom: 6px; }
+.slide-chart-preview {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 52px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #cbd5e1;
+  margin-bottom: 6px;
+}
+.chart-bar {
+  flex: 1;
+  border-radius: 1.5px 1.5px 0 0;
+  background: #3b82f6;
+}
+.cb-1 { height: 40%; background: #93c5fd; }
+.cb-2 { height: 75%; background: #60a5fa; }
+.cb-3 { height: 95%; background: #2563eb; }
+.cb-4 { height: 60%; background: #1d4ed8; }
+.slide-footer-tag { font-size: 4.8px; color: #64748b; font-family: monospace; }
+.spc-convert-out-stack {
+  position: relative;
+}
+.image-extract-tile {
+  position: absolute;
+  width: 120px;
+  height: 140px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 7px;
+}
+.tile-layer-4 {
+  top: 5px;
+  left: 17px;
+  background: #cbd5e1;
+  transform: rotate(6deg);
+  z-index: 1;
+}
+.tile-layer-3 {
+  top: 8px;
+  left: 14px;
+  background: #e2e8f0;
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+.tile-back {
+  top: 10px;
+  left: 12px;
+  background: #f1f5f9;
+  transform: rotate(3deg);
+  z-index: 3;
+}
+.tile-front {
+  top: 14px;
+  left: 6px;
+  background: #ffffff;
+  transform: rotate(-1deg);
+  display: flex;
+  flex-direction: column;
+  z-index: 4;
+}
+.img-ext-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.img-ext-badge { font-size: 5px; font-weight: 800; background: #059669; color: #ffffff; padding: 1.5px 3.5px; border-radius: 2px; }
+.img-ext-dim { font-size: 4.6px; color: #64748b; font-family: monospace; }
+.img-ext-body {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 48px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 6px;
+}
+.img-ext-footer {
+  font-size: 5px;
+  font-family: monospace;
+  color: #059669;
+  font-weight: 700;
+  margin-top: auto;
 }
 
 /* ==========================================================================
@@ -586,37 +1673,81 @@ main {
 
 .features-list {
   border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
 }
 
 .feature-item {
   display: flex;
-  align-items: baseline;
-  gap: 24px;
-  padding: 32px 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 56px 0;
   border-bottom: 1px solid var(--border-hairline);
+}
+
+.feature-item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.feature-content-col {
+  flex: 1;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 10px;
 }
 
 .feature-num {
   font-family: var(--font-mono);
-  font-size: 13.5px;
-  color: var(--text-muted);
-  width: 80px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold-accent);
   flex-shrink: 0;
 }
 
 .feature-title {
-  font-size: 21px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--text-main);
-  width: 260px;
-  flex-shrink: 0;
+  margin: 0;
+  letter-spacing: -0.015em;
 }
 
 .feature-desc {
-  font-size: 15.5px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--text-body);
+  margin: 0 0 20px 0;
+}
+
+.feature-try-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--gold-accent);
+  transition: gap 0.15s ease, color 0.15s ease;
+  align-self: flex-start;
+}
+
+.feature-try-link:hover {
+  color: var(--gold-hover);
+  gap: 10px;
+}
+
+.feature-card-col {
   flex: 1;
+  max-width: 480px;
+  display: flex;
+  justify-content: center;
 }
 
 /* ==========================================================================
@@ -869,25 +2000,90 @@ main {
     padding: 1px 10px;
   }
 
-  .hero-widget-wrap {
-    justify-content: flex-start;
+  .hero-stage-column {
+    display: none;
   }
 
-  .compress-card {
+  .hero-subtitle {
+    display: none;
+  }
+
+  .hero-mobile-typing-subtext {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+    margin: 20px 0 0 0;
+    min-height: 38px;
+    line-height: 1.25;
+  }
+
+  .hero-mobile-typing-subtext .typing-cursor {
+    color: var(--text-main);
+  }
+
+  .hero-widget-wrap {
+    display: none;
+  }
+
+  .feature-card-col {
+    display: none !important;
+  }
+
+  .feature-item,
+  .feature-item:nth-child(even) {
+    display: block;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .feature-content-col {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 24px;
+    width: 100%;
     max-width: 100%;
   }
 
-  .feature-item {
-    padding: 26px 0;
+  .feature-meta-row {
+    display: flex;
+    align-items: baseline;
     gap: 16px;
+    flex-shrink: 0;
   }
 
   .feature-num {
-    width: 60px;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--text-muted);
+    width: 44px;
+    flex-shrink: 0;
   }
 
   .feature-title {
-    width: 220px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-main);
+    width: 200px;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .feature-desc {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-body);
+    flex: 1;
+    margin: 0;
+    max-width: none;
+  }
+
+  .feature-try-link {
+    display: none;
   }
 
   .privacy-card {
@@ -1044,9 +2240,9 @@ main {
     border-radius: 12px;
   }
 
-  /* Compress widget is hidden in Mobile hero matching Mobile · 390.png */
-  .hero-widget-wrap {
-    display: none;
+  .hero-mobile-typing-subtext {
+    font-size: 24px;
+    margin-top: 16px;
   }
 
   .section-heading {
@@ -1058,29 +2254,70 @@ main {
     padding: 40px 0 56px 0;
   }
 
-  .feature-item {
+  .feature-item,
+  .feature-item:nth-child(even) {
+    display: block;
+    padding: 22px 0;
+  }
+
+  .feature-content-col {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    padding: 20px 0;
+    gap: 8px;
+  }
+
+  .feature-meta-row {
+    gap: 12px;
   }
 
   .feature-num {
-    display: inline-block;
     width: auto;
-    margin-right: 12px;
   }
 
   .feature-title {
     width: auto;
-    font-size: 19px;
-    display: inline;
+    font-size: 20px;
   }
 
   .feature-desc {
     font-size: 14.5px;
     line-height: 1.55;
     margin-top: 4px;
+  }
+
+  .feature-try-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+
+  .spc-stage {
+    gap: 6px;
+  }
+
+  .spc-sheet-stack {
+    width: 118px;
+    height: 150px;
+  }
+
+  .spc-doc-sheet, .spc-camera-photo, .spc-photo-original, .spc-photo-cropped {
+    width: 114px;
+    height: 146px;
+  }
+
+  .spc-sheet-bg {
+    width: 114px;
+    height: 146px;
+  }
+
+  .mini-file-sheet {
+    width: 92px;
+    height: 56px;
+  }
+
+  .spc-value {
+    font-size: 14px;
   }
 
   .privacy-section {
@@ -1258,7 +2495,7 @@ main {
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </button>
-          <a href="app/?mode=online" class="btn btn-pill-nav">Use Online</a>
+          <a href="app/?mode=online" class="btn btn-pill-nav">Try Online</a>
         </div>
       </div>
     </header>
@@ -1277,74 +2514,866 @@ main {
             <p class="hero-subtitle">
               Scan, compress, resize, merge and convert PDFs and photos. No cloud, no sign-up.
             </p>
+            <div class="hero-mobile-typing-subtext" aria-live="polite">
+              <span class="typing-text hero-typing-text">PDF compression</span><span class="typing-cursor" aria-hidden="true">|</span>
+            </div>
             <div class="hero-cta-group">
               <a href="#download" class="btn btn-primary">Download</a>
-              <a href="app/?mode=online" class="btn btn-secondary">Use Online</a>
+              <a href="app/?mode=online" class="btn btn-secondary">Try Online</a>
             </div>
           </div>
 
-          <!-- Hero Compress Card Preview (Desktop & Tablet) -->
-          <div class="hero-widget-wrap">
-            <div class="compress-card">
-              <div class="card-top-row">
-                <span class="card-eyebrow">COMPRESS</span>
-                <span class="card-status">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span class="status-label">OFFLINE</span>
-                </span>
+          <!-- Hero Service Cards Preview (Interactive 5-Service Showcase) -->
+          <div class="hero-stage-column">
+            <div class="hero-card-header">
+              <h3 class="hero-card-heading">
+                <span class="typing-text hero-typing-text" id="hero-typing-text">PDF compression</span><span class="typing-cursor" aria-hidden="true">|</span>
+              </h3>
+            </div>
+
+            <div class="hero-widget-wrap">
+
+              <!-- Card 1: PDF compression (Hero Active Default) -->
+              <div class="service-preview-card active" data-card="compress" role="tabpanel" aria-label="PDF compression preview">
+                <div class="spc-stage">
+                  <!-- Original Document Stack -->
+                <div class="spc-col">
+                  <div class="spc-sheet-stack">
+                    <div class="spc-sheet-bg"></div>
+                    <div class="spc-doc-sheet">
+                      <div class="doc-header-bar">
+                        <span class="doc-bank-brand">MainBank</span>
+                        <span class="doc-bank-type">Statement</span>
+                      </div>
+                      <div class="doc-wire-lines">
+                        <div class="doc-wire-row"><div class="doc-wire-block w-40"></div><div class="doc-wire-block w-20"></div></div>
+                        <div class="doc-wire-block w-full"></div>
+                        <div class="doc-wire-block w-85"></div>
+                        <div class="doc-wire-block w-70"></div>
+                        <div class="doc-wire-divider"></div>
+                        <div class="doc-wire-row"><div class="doc-wire-block w-30"></div><div class="doc-wire-block w-25 gold"></div></div>
+                        <div class="doc-wire-row"><div class="doc-wire-block w-35"></div><div class="doc-wire-block w-20"></div></div>
+                        <div class="doc-wire-total"><div class="doc-wire-block w-40 dark"></div><div class="doc-wire-block w-30 dark"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Original</div>
+                  <div class="spc-value">12.4 MB</div>
+                </div>
+
+                <!-- Center Arrow -->
+                <div class="spc-arrow" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+
+                <!-- Compressed Document -->
+                <div class="spc-col">
+                  <div class="spc-sheet-stack">
+                    <div class="spc-doc-sheet">
+                      <div class="compress-laser-beam"></div>
+                      <div class="doc-header-bar">
+                        <span class="doc-bank-brand">MainBank</span>
+                        <span class="doc-bank-type">Statement</span>
+                      </div>
+                      <div class="doc-wire-lines">
+                        <div class="doc-wire-row"><div class="doc-wire-block w-40"></div><div class="doc-wire-block w-20"></div></div>
+                        <div class="doc-wire-block w-full"></div>
+                        <div class="doc-wire-block w-85"></div>
+                        <div class="doc-wire-block w-70"></div>
+                        <div class="doc-wire-divider"></div>
+                        <div class="doc-wire-row"><div class="doc-wire-block w-30"></div><div class="doc-wire-block w-25 gold"></div></div>
+                        <div class="doc-wire-row"><div class="doc-wire-block w-35"></div><div class="doc-wire-block w-20"></div></div>
+                        <div class="doc-wire-total"><div class="doc-wire-block w-40 dark"></div><div class="doc-wire-block w-30 dark"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Compressed</div>
+                  <div class="spc-value spc-value-highlight">1.98 MB</div>
+                </div>
               </div>
-              <div class="card-file-info">
-                <div class="card-filename">statement-q3.pdf</div>
-                <div class="card-filesize">12.4 MB &rarr; 1.98 MB</div>
+
+              <div class="spc-footer">
+                <div class="spc-footer-left">
+                  <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Processed on-device</span>
+                </div>
+                <div class="spc-footer-right">
+                  <span class="spc-stat-highlight">84% smaller</span>
+                </div>
               </div>
-              <div class="card-progress-track">
-                <div class="card-progress-fill" style="width: 84%;"></div>
+            </div>
+
+            <!-- Card 2: Scan to PDF (Hero) -->
+            <div class="service-preview-card" data-card="scan" role="tabpanel" aria-label="Scan to PDF preview">
+              <div class="spc-stage">
+                <div class="spc-col">
+                  <div class="spc-sheet-stack">
+                    <div class="spc-camera-photo">
+                      <div class="scan-laser-beam"></div>
+                      <div class="camera-corner corner-tl"></div>
+                      <div class="camera-corner corner-tr"></div>
+                      <div class="camera-corner corner-bl"></div>
+                      <div class="camera-corner corner-br"></div>
+                      <div class="receipt-skewed">
+                        <div class="receipt-brand-line">RECEIPT</div>
+                        <div class="receipt-divider-dash"></div>
+                        <div class="doc-wire-lines receipt-wire-lines">
+                          <div class="doc-wire-row"><div class="doc-wire-block w-40"></div><div class="doc-wire-block w-20"></div></div>
+                          <div class="doc-wire-row"><div class="doc-wire-block w-50"></div><div class="doc-wire-block w-25"></div></div>
+                          <div class="doc-wire-row"><div class="doc-wire-block w-30"></div><div class="doc-wire-block w-20"></div></div>
+                          <div class="receipt-divider-dash"></div>
+                          <div class="doc-wire-row"><div class="doc-wire-block w-40 dark"></div><div class="doc-wire-block w-30 dark"></div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Camera photo</div>
+                  <div class="spc-value">4.8 MB · Skewed</div>
+                </div>
+
+                <div class="spc-arrow" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+
+                <div class="spc-col">
+                  <div class="spc-sheet-stack">
+                    <div class="spc-doc-sheet">
+                      <div class="doc-pdf-badge-tag">PDF</div>
+                      <div class="doc-header-bar invoice-header-bar">
+                        <span class="doc-bank-brand">INVOICE</span>
+                        <span class="doc-bank-type">#1042</span>
+                      </div>
+                      <div class="doc-wire-lines">
+                        <div class="doc-wire-block w-60"></div>
+                        <div class="doc-wire-block w-85"></div>
+                        <div class="doc-wire-divider"></div>
+                        <div class="doc-wire-row"><div class="doc-wire-block w-40"></div><div class="doc-wire-block w-20"></div></div>
+                        <div class="doc-wire-row"><div class="doc-wire-block w-45"></div><div class="doc-wire-block w-25"></div></div>
+                        <div class="doc-wire-total"><div class="doc-wire-block w-40 dark"></div><div class="doc-wire-block w-30 dark"></div></div>
+                      </div>
+                      <div class="receipt-barcode">|||| | ||||| ||| |||||||</div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Exported PDF</div>
+                  <div class="spc-value spc-value-highlight">380 KB · Deskewed</div>
+                </div>
               </div>
-              <div class="card-bottom-row">
-                <span class="stat-highlight">84% smaller</span>
-                <span class="stat-caption">Processed on this device</span>
+
+              <div class="spc-footer">
+                <div class="spc-footer-left">
+                  <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Processed on-device</span>
+                </div>
+                <div class="spc-footer-right">
+                  <span class="spc-stat-highlight">Auto-crop &amp; deskew</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Resize (Hero) -->
+            <div class="service-preview-card" data-card="resize" role="tabpanel" aria-label="Resize by cropping preview">
+              <div class="spc-stage">
+                <div class="spc-col">
+                  <div class="spc-sheet-stack">
+                    <div class="spc-photo-original">
+                      <div class="photo-person">
+                        <div class="person-head"></div>
+                        <div class="person-body"></div>
+                      </div>
+                      <div class="crop-overlay-box">
+                        <div class="crop-grid-lines"></div>
+                        <div class="crop-handle ch-tl"></div>
+                        <div class="crop-handle ch-tr"></div>
+                        <div class="crop-handle ch-bl"></div>
+                        <div class="crop-handle ch-br"></div>
+                        <span class="crop-dim-tag">600 &times; 600</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Original photo</div>
+                  <div class="spc-value">3840 &times; 2160 px</div>
+                </div>
+
+                <div class="spc-arrow" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+
+                <div class="spc-col">
+                  <div class="spc-sheet-stack">
+                    <div class="spc-photo-cropped">
+                      <div class="person-head-framed"></div>
+                      <div class="person-body-framed"></div>
+                      <div class="crop-ratio-badge">1:1 Square</div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Target size</div>
+                  <div class="spc-value spc-value-highlight">600 &times; 600 px</div>
+                </div>
+              </div>
+
+              <div class="spc-footer">
+                <div class="spc-footer-left">
+                  <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Processed on-device</span>
+                </div>
+                <div class="spc-footer-right">
+                  <span class="spc-stat-highlight">Zero stretching · Pixel-exact</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Merge (Hero) -->
+            <div class="service-preview-card" data-card="merge" role="tabpanel" aria-label="Document merge preview">
+              <div class="spc-stage">
+                <div class="spc-col">
+                  <div class="spc-sheet-stack spc-merge-source-stack">
+                    <div class="mini-file-sheet sheet-3">
+                      <div class="sheet-badge-id">ID-Card.png</div>
+                      <div class="sheet-avatar-line"></div>
+                    </div>
+                    <div class="mini-file-sheet sheet-2">
+                      <div class="sheet-badge-appendix">Appendix.pdf</div>
+                      <div class="sheet-table-lines"></div>
+                    </div>
+                    <div class="mini-file-sheet sheet-1">
+                      <div class="sheet-badge-contract">Contract.pdf</div>
+                      <div class="sheet-text-lines"></div>
+                    </div>
+                  </div>
+                  <div class="spc-label">3 Separate files</div>
+                  <div class="spc-value">PDFs &amp; Images</div>
+                </div>
+
+                <div class="spc-arrow" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+
+                <div class="spc-col">
+                  <div class="spc-sheet-stack">
+                    <div class="spc-doc-sheet spc-doc-merged">
+                      <div class="doc-merged-header">
+                        <span class="doc-merged-title">Unified Dossier</span>
+                        <span class="doc-page-count">8 pgs</span>
+                      </div>
+                      <div class="doc-meta-period">Combined into 1 seamless PDF</div>
+                      <div class="merged-preview-slices">
+                        <div class="slice-item slice-blue"></div>
+                        <div class="slice-item slice-green"></div>
+                        <div class="slice-item slice-gold"></div>
+                      </div>
+                      <div class="doc-merged-stamp">COMPLETE</div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Combined PDF</div>
+                  <div class="spc-value spc-value-highlight">1 Document (8 pgs)</div>
+                </div>
+              </div>
+
+              <div class="spc-footer">
+                <div class="spc-footer-left">
+                  <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Processed on-device</span>
+                </div>
+                <div class="spc-footer-right">
+                  <span class="spc-stat-highlight">Drag &amp; reorder · Instant</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5: Convert (Hero) -->
+            <div class="service-preview-card" data-card="convert" role="tabpanel" aria-label="Format convert preview">
+              <div class="spc-stage">
+                <div class="spc-col">
+                  <div class="spc-sheet-stack">
+                    <div class="spc-doc-sheet">
+                      <div class="doc-pdf-badge-tag doc-pdf-red">PDF</div>
+                      <div class="slide-title">Q4 Strategy Deck</div>
+                      <div class="slide-chart-preview">
+                        <div class="chart-bar cb-1"></div>
+                        <div class="chart-bar cb-2"></div>
+                        <div class="chart-bar cb-3"></div>
+                        <div class="chart-bar cb-4"></div>
+                      </div>
+                      <div class="slide-footer-tag">Page 1 of 16</div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Source file</div>
+                  <div class="spc-value">presentation.pdf</div>
+                </div>
+
+                <div class="spc-arrow" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+
+                <div class="spc-col">
+                  <div class="spc-sheet-stack spc-convert-out-stack">
+                    <div class="image-extract-tile tile-layer-4">
+                      <div class="img-ext-header">
+                        <span class="img-ext-badge">PNG · 16</span>
+                      </div>
+                    </div>
+                    <div class="image-extract-tile tile-layer-3">
+                      <div class="img-ext-header">
+                        <span class="img-ext-badge">PNG · 08</span>
+                      </div>
+                    </div>
+                    <div class="image-extract-tile tile-back">
+                      <div class="img-ext-header">
+                        <span class="img-ext-badge">PNG · 02</span>
+                      </div>
+                    </div>
+                    <div class="image-extract-tile tile-front">
+                      <div class="img-ext-header">
+                        <span class="img-ext-badge">PNG · 01</span>
+                        <span class="img-ext-dim">300 DPI</span>
+                      </div>
+                      <div class="img-ext-body">
+                        <div class="chart-bar cb-1"></div>
+                        <div class="chart-bar cb-2"></div>
+                        <div class="chart-bar cb-3"></div>
+                      </div>
+                      <div class="img-ext-footer">16 images &bull; archive.zip</div>
+                    </div>
+                  </div>
+                  <div class="spc-label">Extracted images</div>
+                  <div class="spc-value spc-value-highlight">16 PNGs (Lossless)</div>
+                </div>
+              </div>
+
+              <div class="spc-footer">
+                <div class="spc-footer-left">
+                  <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Processed on-device</span>
+                </div>
+                <div class="spc-footer-right">
+                  <span class="spc-stat-highlight">PDF &harr; Images &harr; WebP</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Features Section: "Five jobs, one app." -->
+      <!-- Features Section: "Five jobs, one app." (Featuring all 5 visual cards) -->
       <section id="features" class="features-section">
         <div class="container">
           <div class="eyebrow">WHAT IT DOES</div>
           <h2 class="section-heading">Five jobs, one app.</h2>
 
           <div class="features-list">
-            <div class="feature-item">
-              <div class="feature-num">01</div>
-              <div class="feature-title">Scan to PDF</div>
-              <div class="feature-desc">Scan with the camera, or share photos from your gallery straight into Paperweight. Edit, then save as a PDF. All offline.</div>
+            <!-- 01 Scan to PDF -->
+            <div class="feature-item" id="feature-scan">
+              <div class="feature-content-col">
+                <div class="feature-meta-row">
+                  <span class="feature-num">01</span>
+                  <h3 class="feature-title">Scan to PDF</h3>
+                </div>
+                <p class="feature-desc">
+                  Scan documents with your camera, or share photos from your gallery straight into Paperweight. Auto-crops, deskews, and enhances contracts or receipts before exporting clean, shareable PDFs. All offline.
+                </p>
+                <a href="app/?mode=online&tool=scan" class="feature-try-link">
+                  <span>Try Scan online</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="feature-card-col">
+                <div class="service-preview-card" data-feature-card="scan">
+                  <div class="spc-header">
+                    <div class="spc-title-group">
+                      <svg class="spc-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                      </svg>
+                      <span class="spc-title">Scan to PDF</span>
+                    </div>
+                    <span class="spc-badge">Example</span>
+                  </div>
+                  <div class="spc-subtitle">camera_receipt.jpg &rarr; invoice.pdf</div>
+                  <div class="spc-stage">
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack">
+                        <div class="spc-camera-photo">
+                          <div class="scan-laser-beam"></div>
+                          <div class="camera-corner corner-tl"></div>
+                          <div class="camera-corner corner-tr"></div>
+                          <div class="camera-corner corner-bl"></div>
+                          <div class="camera-corner corner-br"></div>
+                          <div class="receipt-skewed">
+                            <div class="receipt-title">CAFE &amp; ROASTERY</div>
+                            <div class="receipt-date">Oct 14 · Order #1042</div>
+                            <div class="receipt-items">
+                              <div><span>1x Cold Brew</span><span>$4.50</span></div>
+                              <div><span>1x Almond Croissant</span><span>$3.75</span></div>
+                              <div><span>Tax (8%)</span><span>$0.66</span></div>
+                              <div class="receipt-total"><span>Total</span><span>$8.91</span></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Camera photo</div>
+                      <div class="spc-value">4.8 MB · Skewed</div>
+                    </div>
+                    <div class="spc-arrow" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </div>
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack">
+                        <div class="spc-doc-sheet">
+                          <div class="doc-pdf-badge-tag">PDF</div>
+                          <div class="receipt-clean">
+                            <div class="receipt-title-clean">CAFE &amp; ROASTERY</div>
+                            <div class="receipt-date-clean">Oct 14 · Order #1042 · Paid</div>
+                            <div class="receipt-divider"></div>
+                            <div class="doc-table">
+                              <div class="doc-tr doc-th"><span>Item</span><span>Qty</span><span>Price</span></div>
+                              <div class="doc-tr"><span>Cold Brew</span><span>1</span><span>$4.50</span></div>
+                              <div class="doc-tr"><span>Almond Croissant</span><span>1</span><span>$3.75</span></div>
+                              <div class="doc-tr"><span>Sales Tax</span><span></span><span>$0.66</span></div>
+                              <div class="doc-tr doc-total"><span>Total Paid</span><span></span><span>$8.91</span></div>
+                            </div>
+                            <div class="receipt-barcode">|||| | ||||| ||| |||||||</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Exported PDF</div>
+                      <div class="spc-value spc-value-highlight">380 KB · Deskewed</div>
+                    </div>
+                  </div>
+                  <div class="spc-footer">
+                    <div class="spc-footer-left">
+                      <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <span>Processed on-device</span>
+                    </div>
+                    <div class="spc-footer-right">
+                      <span class="spc-stat-highlight">Auto-crop &amp; deskew</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="feature-item">
-              <div class="feature-num">02</div>
-              <div class="feature-title">Compress</div>
-              <div class="feature-desc">Pick a level, compress many PDFs and images at once, and see the result right there. Save as a ZIP or as separate files, and share the same way.</div>
+            <!-- 02 Compress -->
+            <div class="feature-item" id="feature-compress">
+              <div class="feature-content-col">
+                <div class="feature-meta-row">
+                  <span class="feature-num">02</span>
+                  <h3 class="feature-title">Compress</h3>
+                </div>
+                <p class="feature-desc">
+                  Pick a level, compress many PDFs and images at once, and see the exact size reduction right there. Save as a ZIP archive or as separate files, and share the same way with zero quality degradation.
+                </p>
+                <a href="app/?mode=online&tool=compress" class="feature-try-link">
+                  <span>Try Compress online</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="feature-card-col">
+                <div class="service-preview-card" data-feature-card="compress">
+                  <div class="spc-header">
+                    <div class="spc-title-group">
+                      <svg class="spc-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <line x1="9" y1="15" x2="15" y2="15"/>
+                      </svg>
+                      <span class="spc-title">PDF compression</span>
+                    </div>
+                    <span class="spc-badge">Example</span>
+                  </div>
+                  <div class="spc-subtitle">statement-q3.pdf</div>
+                  <div class="spc-stage">
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack">
+                        <div class="spc-sheet-bg"></div>
+                        <div class="spc-doc-sheet">
+                          <div class="doc-header-bar">
+                            <span class="doc-bank-brand">MainBank</span>
+                            <span class="doc-bank-type">Bank Statement</span>
+                          </div>
+                          <div class="doc-meta-row">
+                            <span>Account No: **** 3721</span>
+                            <span>Page 1 of 2</span>
+                          </div>
+                          <div class="doc-meta-period">Period: Jul 1 - Sep 30, 2024</div>
+                          <div class="doc-table">
+                            <div class="doc-tr doc-th"><span>Date</span><span>Description</span><span>Amount</span></div>
+                            <div class="doc-tr"><span>Jul 03</span><span>Direct Deposit</span><span>$2,850.00</span></div>
+                            <div class="doc-tr"><span>Jul 08</span><span>Utility Bill</span><span>-$142.37</span></div>
+                            <div class="doc-tr"><span>Jul 15</span><span>Grocery Store</span><span>-$87.21</span></div>
+                            <div class="doc-tr"><span>Jul 22</span><span>Card Payment</span><span>-$320.00</span></div>
+                            <div class="doc-tr"><span>Jul 29</span><span>Online Service</span><span>-$14.99</span></div>
+                            <div class="doc-tr doc-total"><span>Ending Balance</span><span></span><span>$5,741.28</span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Original</div>
+                      <div class="spc-value">12.4 MB</div>
+                    </div>
+                    <div class="spc-arrow" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </div>
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack">
+                        <div class="spc-doc-sheet">
+                          <div class="compress-laser-beam"></div>
+                          <div class="doc-header-bar">
+                            <span class="doc-bank-brand">MainBank</span>
+                            <span class="doc-bank-type">Bank Statement</span>
+                          </div>
+                          <div class="doc-meta-row">
+                            <span>Account No: **** 3721</span>
+                            <span>Page 1 of 2</span>
+                          </div>
+                          <div class="doc-meta-period">Period: Jul 1 - Sep 30, 2024</div>
+                          <div class="doc-table">
+                            <div class="doc-tr doc-th"><span>Date</span><span>Description</span><span>Amount</span></div>
+                            <div class="doc-tr"><span>Jul 03</span><span>Direct Deposit</span><span>$2,850.00</span></div>
+                            <div class="doc-tr"><span>Jul 08</span><span>Utility Bill</span><span>-$142.37</span></div>
+                            <div class="doc-tr"><span>Jul 15</span><span>Grocery Store</span><span>-$87.21</span></div>
+                            <div class="doc-tr"><span>Jul 22</span><span>Card Payment</span><span>-$320.00</span></div>
+                            <div class="doc-tr"><span>Jul 29</span><span>Online Service</span><span>-$14.99</span></div>
+                            <div class="doc-tr doc-total"><span>Ending Balance</span><span></span><span>$5,741.28</span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Compressed</div>
+                      <div class="spc-value spc-value-highlight">1.98 MB</div>
+                    </div>
+                  </div>
+                  <div class="spc-footer">
+                    <div class="spc-footer-left">
+                      <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <span>Processed on-device</span>
+                    </div>
+                    <div class="spc-footer-right">
+                      <span class="spc-stat-highlight">84% smaller</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="feature-item">
-              <div class="feature-num">03</div>
-              <div class="feature-title">Resize by cropping</div>
-              <div class="feature-desc">Set the width and height you need, then frame your photo with a cropper. You get exactly that size, with no stretching and no guessing at settings.</div>
+            <!-- 03 Resize by cropping -->
+            <div class="feature-item" id="feature-resize">
+              <div class="feature-content-col">
+                <div class="feature-meta-row">
+                  <span class="feature-num">03</span>
+                  <h3 class="feature-title">Resize by cropping</h3>
+                </div>
+                <p class="feature-desc">
+                  Set the exact width and height you need for job applications, passports, or social media, then frame your photo with an interactive cropper. You get exactly that pixel dimension with zero distortion or stretched faces.
+                </p>
+                <a href="app/?mode=online&tool=resize" class="feature-try-link">
+                  <span>Try Resize online</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="feature-card-col">
+                <div class="service-preview-card" data-feature-card="resize">
+                  <div class="spc-header">
+                    <div class="spc-title-group">
+                      <svg class="spc-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2v14a2 2 0 0 0 2 2h14"/>
+                        <path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+                      </svg>
+                      <span class="spc-title">Resize by cropping</span>
+                    </div>
+                    <span class="spc-badge">Example</span>
+                  </div>
+                  <div class="spc-subtitle">passport_portrait.jpg</div>
+                  <div class="spc-stage">
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack">
+                        <div class="spc-photo-original">
+                          <div class="photo-person">
+                            <div class="person-head"></div>
+                            <div class="person-body"></div>
+                          </div>
+                          <div class="crop-overlay-box">
+                            <div class="crop-grid-lines"></div>
+                            <div class="crop-handle ch-tl"></div>
+                            <div class="crop-handle ch-tr"></div>
+                            <div class="crop-handle ch-bl"></div>
+                            <div class="crop-handle ch-br"></div>
+                            <span class="crop-dim-tag">600 &times; 600</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Original photo</div>
+                      <div class="spc-value">3840 &times; 2160 px</div>
+                    </div>
+                    <div class="spc-arrow" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </div>
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack">
+                        <div class="spc-photo-cropped">
+                          <div class="person-head-framed"></div>
+                          <div class="person-body-framed"></div>
+                          <div class="crop-ratio-badge">1:1 Square</div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Target size</div>
+                      <div class="spc-value spc-value-highlight">600 &times; 600 px</div>
+                    </div>
+                  </div>
+                  <div class="spc-footer">
+                    <div class="spc-footer-left">
+                      <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <span>Processed on-device</span>
+                    </div>
+                    <div class="spc-footer-right">
+                      <span class="spc-stat-highlight">Zero stretching · Pixel-exact</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="feature-item">
-              <div class="feature-num">04</div>
-              <div class="feature-title">Merge</div>
-              <div class="feature-desc">Combine PDFs and images into one document. Drag to reorder, name the file, done.</div>
+            <!-- 04 Merge -->
+            <div class="feature-item" id="feature-merge">
+              <div class="feature-content-col">
+                <div class="feature-meta-row">
+                  <span class="feature-num">04</span>
+                  <h3 class="feature-title">Merge</h3>
+                </div>
+                <p class="feature-desc">
+                  Combine multiple PDFs, scans, and gallery photos into one structured PDF document. Drag and drop to reorder pages, assign a custom file name, and export instantly with zero loss in resolution.
+                </p>
+                <a href="app/?mode=online&tool=merge" class="feature-try-link">
+                  <span>Try Merge online</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="feature-card-col">
+                <div class="service-preview-card" data-feature-card="merge">
+                  <div class="spc-header">
+                    <div class="spc-title-group">
+                      <svg class="spc-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                        <polyline points="2 17 12 22 22 17"/>
+                        <polyline points="2 12 12 17 22 12"/>
+                      </svg>
+                      <span class="spc-title">Document merge</span>
+                    </div>
+                    <span class="spc-badge">Example</span>
+                  </div>
+                  <div class="spc-subtitle">contract.pdf + appendix.pdf + id.png</div>
+                  <div class="spc-stage">
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack spc-merge-source-stack">
+                        <div class="mini-file-sheet sheet-3">
+                          <div class="sheet-badge-id">ID-Card.png</div>
+                          <div class="sheet-avatar-line"></div>
+                        </div>
+                        <div class="mini-file-sheet sheet-2">
+                          <div class="sheet-badge-appendix">Appendix.pdf</div>
+                          <div class="sheet-table-lines"></div>
+                        </div>
+                        <div class="mini-file-sheet sheet-1">
+                          <div class="sheet-badge-contract">Contract.pdf</div>
+                          <div class="sheet-text-lines"></div>
+                        </div>
+                      </div>
+                      <div class="spc-label">3 Separate files</div>
+                      <div class="spc-value">PDFs &amp; Images</div>
+                    </div>
+                    <div class="spc-arrow" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </div>
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack">
+                        <div class="spc-doc-sheet spc-doc-merged">
+                          <div class="doc-merged-header">
+                            <span class="doc-merged-title">Unified Dossier</span>
+                            <span class="doc-page-count">8 pgs</span>
+                          </div>
+                          <div class="doc-meta-period">Combined into 1 seamless PDF</div>
+                          <div class="merged-preview-slices">
+                            <div class="slice-item slice-blue"></div>
+                            <div class="slice-item slice-green"></div>
+                            <div class="slice-item slice-gold"></div>
+                          </div>
+                          <div class="doc-merged-stamp">COMPLETE</div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Combined PDF</div>
+                      <div class="spc-value spc-value-highlight">1 Document (8 pgs)</div>
+                    </div>
+                  </div>
+                  <div class="spc-footer">
+                    <div class="spc-footer-left">
+                      <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <span>Processed on-device</span>
+                    </div>
+                    <div class="spc-footer-right">
+                      <span class="spc-stat-highlight">Drag &amp; reorder · Instant</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="feature-item">
-              <div class="feature-num">05</div>
-              <div class="feature-title">Convert</div>
-              <div class="feature-desc">PDF to images, images to PDF, or any image format to another.</div>
+            <!-- 05 Convert -->
+            <div class="feature-item" id="feature-convert">
+              <div class="feature-content-col">
+                <div class="feature-meta-row">
+                  <span class="feature-num">05</span>
+                  <h3 class="feature-title">Convert</h3>
+                </div>
+                <p class="feature-desc">
+                  Convert multi-page PDFs to crisp high-DPI images, stitch photos into standardized PDF files, or transform image formats (PNG, JPEG, WebP) with complete offline privacy and zero server latency.
+                </p>
+                <a href="app/?mode=online&tool=convert" class="feature-try-link">
+                  <span>Try Convert online</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+              <div class="feature-card-col">
+                <div class="service-preview-card" data-feature-card="convert">
+                  <div class="spc-header">
+                    <div class="spc-title-group">
+                      <svg class="spc-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m16 3 4 4-4 4"/>
+                        <path d="M20 7H4"/>
+                        <path d="m8 21-4-4 4-4"/>
+                        <path d="M4 17h16"/>
+                      </svg>
+                      <span class="spc-title">Format convert</span>
+                    </div>
+                    <span class="spc-badge">Example</span>
+                  </div>
+                  <div class="spc-subtitle">presentation.pdf &rarr; high-res PNGs</div>
+                  <div class="spc-stage">
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack">
+                        <div class="spc-doc-sheet">
+                          <div class="doc-pdf-badge-tag doc-pdf-red">PDF</div>
+                          <div class="slide-title">Q4 Strategy Deck</div>
+                          <div class="slide-chart-preview">
+                            <div class="chart-bar cb-1"></div>
+                            <div class="chart-bar cb-2"></div>
+                            <div class="chart-bar cb-3"></div>
+                            <div class="chart-bar cb-4"></div>
+                          </div>
+                          <div class="slide-footer-tag">Page 1 of 16</div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Source file</div>
+                      <div class="spc-value">presentation.pdf</div>
+                    </div>
+                    <div class="spc-arrow" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </div>
+                    <div class="spc-col">
+                      <div class="spc-sheet-stack spc-convert-out-stack">
+                        <div class="image-extract-tile tile-layer-4">
+                          <div class="img-ext-header">
+                            <span class="img-ext-badge">PNG · 16</span>
+                          </div>
+                        </div>
+                        <div class="image-extract-tile tile-layer-3">
+                          <div class="img-ext-header">
+                            <span class="img-ext-badge">PNG · 08</span>
+                          </div>
+                        </div>
+                        <div class="image-extract-tile tile-back">
+                          <div class="img-ext-header">
+                            <span class="img-ext-badge">PNG · 02</span>
+                          </div>
+                        </div>
+                        <div class="image-extract-tile tile-front">
+                          <div class="img-ext-header">
+                            <span class="img-ext-badge">PNG · 01</span>
+                            <span class="img-ext-dim">300 DPI</span>
+                          </div>
+                          <div class="img-ext-body">
+                            <div class="chart-bar cb-1"></div>
+                            <div class="chart-bar cb-2"></div>
+                            <div class="chart-bar cb-3"></div>
+                          </div>
+                          <div class="img-ext-footer">16 images &bull; archive.zip</div>
+                        </div>
+                      </div>
+                      <div class="spc-label">Extracted images</div>
+                      <div class="spc-value spc-value-highlight">16 PNGs (Lossless)</div>
+                    </div>
+                  </div>
+                  <div class="spc-footer">
+                    <div class="spc-footer-left">
+                      <svg class="spc-lock-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                      </svg>
+                      <span>Processed on-device</span>
+                    </div>
+                    <div class="spc-footer-right">
+                      <span class="spc-stat-highlight">PDF &harr; Images &harr; WebP</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+
           </div>
         </div>
       </section>
@@ -1467,12 +3496,816 @@ main {
       });
     });
 
-    // Dynamically adjust Use Online links when running directly in local Vite dev server (port 5173)
+    // Dynamically adjust Try Online links when running directly in local Vite dev server (port 5173)
     if (window.location.port === '5173' && !window.location.pathname.includes('/app')) {
       document.querySelectorAll('a[href*="app/?mode=online"]').forEach(function (link) {
-        link.setAttribute('href', '/?mode=online');
+        var currentHref = link.getAttribute('href');
+        link.setAttribute('href', currentHref.replace('app/?mode=online', '?mode=online'));
       });
     }
+
+    // Hero 5-Service Showcase: Minimal Branding, Silky GPU Transitions & Natural Pacing
+    (function () {
+      var SERVICE_TITLES = {
+        compress: 'PDF compression',
+        scan: 'Scan to PDF',
+        resize: 'Resize by cropping',
+        merge: 'Document merge',
+        convert: 'PDF to images'
+      };
+
+      var SERVICE_KEYS = ['compress', 'scan', 'resize', 'merge', 'convert'];
+      var CARD_DURATIONS = {
+        compress: 4800,
+        scan: 4800,
+        resize: 4800,
+        merge: 4800,
+        convert: 4800
+      };
+
+      var previewCards = document.querySelectorAll('.hero-widget-wrap .service-preview-card');
+      var typingEls = document.querySelectorAll('.hero-typing-text');
+      var heroSection = document.querySelector('.hero-section');
+
+      if (!previewCards.length && !typingEls.length) return;
+
+      var currentIndex = 0;
+      var activeKey = 'compress';
+      var animTimer = null;
+      var typingTimer = null;
+      var isTransitioning = false;
+      var currentCardTimeline = null;
+
+      function typeHeading(text, onComplete) {
+        clearTimeout(typingTimer);
+        var i = 0;
+        typingEls.forEach(function (el) { el.textContent = ''; });
+
+        function step() {
+          if (i < text.length) {
+            i++;
+            var slice = text.slice(0, i);
+            typingEls.forEach(function (el) { el.textContent = slice; });
+            var delay = 35 + Math.floor(Math.random() * 15);
+            typingTimer = setTimeout(step, delay);
+          } else {
+            if (onComplete) onComplete();
+          }
+        }
+        step();
+      }
+
+      function backspaceHeading(onComplete) {
+        clearTimeout(typingTimer);
+        var current = typingEls[0] ? typingEls[0].textContent : '';
+
+        function step() {
+          if (current.length > 0) {
+            current = current.slice(0, -1);
+            typingEls.forEach(function (el) { el.textContent = current; });
+            var delay = 18;
+            typingTimer = setTimeout(step, delay);
+          } else {
+            if (onComplete) onComplete();
+          }
+        }
+        step();
+      }
+
+      // ── BANG MOTION GSAP TIMELINE ENGINE ──
+      function computeStageShifts(stage, leftEl, rightEl) {
+        var stageBox = stage ? stage.getBoundingClientRect() : null;
+        var validStage = stageBox && stageBox.width > 0;
+        var stageCenterX = validStage ? (stageBox.left + stageBox.width / 2) : 0;
+        var leftBox = leftEl ? leftEl.getBoundingClientRect() : null;
+        var rightBox = rightEl ? rightEl.getBoundingClientRect() : null;
+        return {
+          leftShift: (validStage && leftBox && leftBox.width > 0) ? Math.round(stageCenterX - (leftBox.left + leftBox.width / 2)) : 106,
+          rightShift: (validStage && rightBox && rightBox.width > 0) ? Math.round(stageCenterX - (rightBox.left + rightBox.width / 2)) : -106
+        };
+      }
+
+      function buildCardTimeline(key, cardEl, tlVars) {
+        if (!window.gsap || !cardEl) return null;
+
+        var tl = gsap.timeline(tlVars || {});
+
+        if (key === 'compress') {
+          var leftCol = cardEl.querySelector('.spc-col:first-child');
+          var rightCol = cardEl.querySelector('.spc-col:last-child');
+          var leftDoc = leftCol.querySelector('.spc-sheet-stack');
+          var rightDoc = rightCol.querySelector('.spc-sheet-stack');
+          var leftLabels = leftCol.querySelectorAll('.spc-label, .spc-value');
+          var rightLabels = rightCol.querySelectorAll('.spc-label, .spc-value');
+          var arrow = cardEl.querySelector('.spc-arrow');
+          var compSheet = rightCol.querySelector('.spc-doc-sheet');
+          var beam = cardEl.querySelector('.compress-laser-beam');
+          var valueEl = cardEl.querySelector('.spc-value-highlight');
+          var statEl = cardEl.querySelector('.spc-stat-highlight');
+          var stage = cardEl.querySelector('.spc-stage');
+
+          // Reset all elements cleanly FIRST so layout coordinates are in default rest state
+          gsap.set([leftDoc, rightDoc, leftLabels, rightLabels, arrow, compSheet, valueEl, statEl], { clearProps: 'all' });
+          if (beam) gsap.set(beam, { clearProps: 'all', y: 0, opacity: 0 });
+          gsap.set(arrow, { x: 0, scale: 1, color: '', opacity: 1 });
+          gsap.set(leftDoc, { x: 0, y: 0, scale: 1, opacity: 1 });
+          gsap.set(rightDoc, { x: 0, y: 0, scale: 0.96, opacity: 0.4 });
+          gsap.set(compSheet, { scale: 1, scaleX: 1, scaleY: 1, boxShadow: '0 8px 24px rgba(0, 0, 0, 0.22)' });
+          gsap.set([leftLabels, rightLabels], { opacity: 1, x: 0 });
+          if (valueEl) {
+            valueEl.textContent = '12.4 MB';
+            gsap.set(valueEl, { scale: 1, color: '' });
+          }
+          if (statEl) gsap.set(statEl, { scale: 1 });
+
+          // Compute exact deltas so leftDoc and rightDoc converge simultaneously to center
+          var shifts = computeStageShifts(stage, leftDoc, rightDoc);
+          var leftShift = shifts.leftShift;
+          var rightShift = shifts.rightShift;
+
+          var numTracker = { size: 12.4 };
+          tl.call(function () {
+            numTracker.size = 12.4;
+            if (valueEl) valueEl.textContent = '12.4 MB';
+          }, null, 0);
+
+          // 1. Action on left: laser sweep and initial document condensing
+          if (beam) {
+            tl.set(beam, { opacity: 1 }, 0.25)
+              .fromTo(beam, { y: 0 }, { y: 155, duration: 0.8, ease: 'power1.inOut' }, 0.25)
+              .to(beam, { opacity: 0, duration: 0.15 }, 1.05);
+          }
+          tl.to(leftDoc, { scaleX: 0.94, scaleY: 0.92, duration: 0.5, ease: 'power2.inOut' }, 0.25);
+
+          // 2. Convergence: Both docs glide simultaneously toward the center to become the final document
+          tl.to(leftDoc, {
+            x: leftShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to(rightDoc, {
+            x: rightShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to(rightLabels, {
+            x: rightShift,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to([leftLabels, arrow], {
+            opacity: 0,
+            scale: 0.85,
+            duration: 0.45,
+            ease: 'power2.out'
+          }, 0.85);
+
+          // Live numeric countdown 12.4 MB -> 1.98 MB as they meet
+          tl.to(numTracker, {
+            size: 1.98,
+            duration: 0.75,
+            ease: 'power2.inOut',
+            onUpdate: function () {
+              if (valueEl) valueEl.textContent = numTracker.size.toFixed(2) + ' MB';
+            }
+          }, 0.85);
+
+          // 3. Fusion at center: leftDoc dissolves into rightDoc, rightDoc becomes the final centered doc
+          tl.to(leftDoc, { opacity: 0, scale: 1.08, duration: 0.22, ease: 'power2.out' }, 1.35);
+
+          tl.to(rightDoc, {
+            opacity: 1,
+            scale: 1.08,
+            y: 0,
+            boxShadow: '0 0 32px rgba(242, 207, 69, 0.45), 0 16px 36px rgba(0, 0, 0, 0.32)',
+            duration: 0.35,
+            ease: 'back.out(2)'
+          }, 1.35);
+
+          tl.to(compSheet, {
+            scaleX: 0.93,
+            scaleY: 0.90,
+            duration: 0.2,
+            ease: 'power2.in'
+          }, 1.35)
+          .to(compSheet, {
+            scaleX: 1,
+            scaleY: 1,
+            duration: 0.35,
+            ease: 'back.out(2)'
+          }, 1.55);
+
+          // 4. Centerpiece impact: Stat highlight and value pop
+          tl.to(valueEl, { scale: 1.18, color: '#f2cf45', duration: 0.3, ease: 'back.out(2)' }, 1.85)
+            .to(valueEl, { scale: 1, duration: 0.22 }, 2.15);
+
+          tl.fromTo(statEl, { scale: 0.85 }, { scale: 1.15, duration: 0.3, ease: 'back.out(2)' }, 1.9)
+            .to(statEl, { scale: 1, duration: 0.25 }, 2.2);
+
+        } else if (key === 'scan') {
+          var leftCol = cardEl.querySelector('.spc-col:first-child');
+          var rightCol = cardEl.querySelector('.spc-col:last-child');
+          var leftDoc = leftCol.querySelector('.spc-sheet-stack');
+          var rightDoc = rightCol.querySelector('.spc-sheet-stack');
+          var leftLabels = leftCol.querySelectorAll('.spc-label, .spc-value');
+          var rightLabels = rightCol.querySelectorAll('.spc-label, .spc-value');
+          var photo = cardEl.querySelector('.spc-camera-photo');
+          var laser = cardEl.querySelector('.scan-laser-beam');
+          var corners = cardEl.querySelectorAll('.camera-corner');
+          var cleanPdf = rightCol.querySelector('.spc-doc-sheet');
+          var pdfBadge = rightCol.querySelector('.doc-pdf-badge-tag');
+          var statEl = cardEl.querySelector('.spc-stat-highlight');
+          var arrow = cardEl.querySelector('.spc-arrow');
+          var stage = cardEl.querySelector('.spc-stage');
+
+          // Reset all elements cleanly
+          gsap.set([leftDoc, rightDoc, leftLabels, rightLabels, photo, cleanPdf, statEl, arrow], { clearProps: 'all' });
+          if (laser) gsap.set(laser, { clearProps: 'all', y: 0, opacity: 0 });
+          if (corners && corners.length) gsap.set(corners, { clearProps: 'all' });
+          if (pdfBadge) gsap.set(pdfBadge, { clearProps: 'all' });
+          gsap.set(photo, { rotate: -3.5, scale: 0.96, opacity: 1 });
+          gsap.set(leftDoc, { x: 0, y: 0, opacity: 1, scale: 1 });
+          gsap.set(rightDoc, { x: 0, y: 0, opacity: 0.35, scale: 0.95 });
+          gsap.set(cleanPdf, { opacity: 0.4, scale: 0.96 });
+          gsap.set(arrow, { x: 0, scale: 1, color: '', opacity: 1 });
+          gsap.set([leftLabels, rightLabels], { opacity: 1, x: 0 });
+          if (statEl) gsap.set(statEl, { scale: 1 });
+
+          // Compute exact deltas
+          var shifts = computeStageShifts(stage, leftDoc, rightDoc);
+          var leftShift = shifts.leftShift;
+          var rightShift = shifts.rightShift;
+
+          // 1. Camera corners snap on and scanner laser sweeps photo
+          tl.fromTo(corners, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.05, duration: 0.3, ease: 'back.out(2)' }, 0.2);
+
+          if (laser) {
+            tl.set(laser, { opacity: 1 }, 0.3)
+              .fromTo(laser, { y: 0 }, { y: 155, duration: 0.8, ease: 'power1.inOut' }, 0.3)
+              .to(laser, { opacity: 0, duration: 0.15 }, 1.1);
+          }
+
+          // Deskew photo to flat orientation
+          tl.to(photo, { rotate: 0, scale: 1, duration: 0.5, ease: 'power2.out' }, 0.35);
+
+          // 2. Convergence: Both docs glide simultaneously toward center
+          tl.to(leftDoc, {
+            x: leftShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to(rightDoc, {
+            x: rightShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to(rightLabels, {
+            x: rightShift,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to([leftLabels, arrow], {
+            opacity: 0,
+            scale: 0.85,
+            duration: 0.45,
+            ease: 'power2.out'
+          }, 0.85);
+
+          // 3. Fusion at center into clean PDF
+          tl.to(leftDoc, { opacity: 0, scale: 1.08, duration: 0.22, ease: 'power2.out' }, 1.35);
+
+          tl.to(rightDoc, {
+            opacity: 1,
+            scale: 1.08,
+            y: 0,
+            boxShadow: '0 0 32px rgba(242, 207, 69, 0.45), 0 16px 36px rgba(0, 0, 0, 0.32)',
+            duration: 0.35,
+            ease: 'back.out(2)'
+          }, 1.35);
+
+          tl.to(cleanPdf, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, 1.35);
+
+          if (pdfBadge) {
+            tl.fromTo(pdfBadge, { scale: 0 }, { scale: 1, duration: 0.25, ease: 'back.out(2)' }, 1.55);
+          }
+
+          // 4. Centerpiece impact
+          tl.fromTo(statEl, { scale: 0.85 }, { scale: 1.15, duration: 0.3, ease: 'back.out(2)' }, 1.9)
+            .to(statEl, { scale: 1, duration: 0.25 }, 2.2);
+
+        } else if (key === 'resize') {
+          var leftCol = cardEl.querySelector('.spc-col:first-child');
+          var rightCol = cardEl.querySelector('.spc-col:last-child');
+          var leftDoc = leftCol.querySelector('.spc-sheet-stack');
+          var rightDoc = rightCol.querySelector('.spc-sheet-stack');
+          var leftLabels = leftCol.querySelectorAll('.spc-label, .spc-value');
+          var rightLabels = rightCol.querySelectorAll('.spc-label, .spc-value');
+          var cropBox = cardEl.querySelector('.crop-overlay-box');
+          var handles = cardEl.querySelectorAll('.crop-handle');
+          var gridLines = cardEl.querySelector('.crop-grid-lines');
+          var dimTag = cardEl.querySelector('.crop-dim-tag');
+          var croppedPhoto = cardEl.querySelector('.spc-photo-cropped');
+          var ratioBadge = cardEl.querySelector('.crop-ratio-badge');
+          var arrow = cardEl.querySelector('.spc-arrow');
+          var statEl = cardEl.querySelector('.spc-stat-highlight');
+          var stage = cardEl.querySelector('.spc-stage');
+
+          // Reset all elements cleanly
+          gsap.set([leftDoc, rightDoc, leftLabels, rightLabels, cropBox, gridLines, croppedPhoto, ratioBadge, arrow, statEl], { clearProps: 'all' });
+          if (handles && handles.length) gsap.set(handles, { clearProps: 'all' });
+          if (dimTag) gsap.set(dimTag, { clearProps: 'all' });
+          gsap.set(leftDoc, { x: 0, y: 0, opacity: 1, scale: 1 });
+          gsap.set(rightDoc, { x: 0, y: 0, opacity: 0.35, scale: 0.95 });
+          gsap.set(cropBox, { scaleX: 1.28, scaleY: 0.74, borderColor: 'rgba(242, 207, 69, 0.5)' });
+          if (gridLines) gsap.set(gridLines, { opacity: 0.3 });
+          gsap.set(croppedPhoto, { scale: 0.86, opacity: 0.25 });
+          gsap.set(ratioBadge, { x: 14, opacity: 0 });
+          gsap.set(arrow, { x: 0, scale: 1, color: '', opacity: 1 });
+          gsap.set([leftLabels, rightLabels], { opacity: 1, x: 0 });
+          if (statEl) gsap.set(statEl, { scale: 1 });
+
+          // Compute exact deltas
+          var shifts = computeStageShifts(stage, leftDoc, rightDoc);
+          var leftShift = shifts.leftShift;
+          var rightShift = shifts.rightShift;
+
+          // 1. Crop overlay lights up & snaps inward into 1:1 square
+          if (gridLines) {
+            tl.to(gridLines, { opacity: 0.9, duration: 0.25 }, 0.2);
+          }
+
+          tl.to(cropBox, {
+            scaleX: 1,
+            scaleY: 1,
+            borderColor: '#f2cf45',
+            boxShadow: '0 0 0 999px rgba(0, 0, 0, 0.65), 0 0 16px rgba(242, 207, 69, 0.5)',
+            duration: 0.5,
+            ease: 'power3.inOut'
+          }, 0.25);
+
+          tl.fromTo(handles, { scale: 1.3 }, { scale: 1, stagger: 0.04, duration: 0.3, ease: 'back.out(2)' }, 0.35);
+
+          if (dimTag) {
+            tl.fromTo(dimTag, { scale: 0.85 }, { scale: 1.15, duration: 0.25, ease: 'back.out(2)' }, 0.55)
+              .to(dimTag, { scale: 1, duration: 0.2 }, 0.8);
+          }
+
+          // 2. Convergence: Both docs glide simultaneously toward center
+          tl.to(leftDoc, {
+            x: leftShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to(rightDoc, {
+            x: rightShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to(rightLabels, {
+            x: rightShift,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to([leftLabels, arrow], {
+            opacity: 0,
+            scale: 0.85,
+            duration: 0.45,
+            ease: 'power2.out'
+          }, 0.85);
+
+          // 3. Fusion at center into framed square portrait
+          tl.to(leftDoc, { opacity: 0, scale: 1.08, duration: 0.22, ease: 'power2.out' }, 1.35);
+
+          tl.to(rightDoc, {
+            opacity: 1,
+            scale: 1.08,
+            y: 0,
+            boxShadow: '0 0 32px rgba(242, 207, 69, 0.45), 0 16px 36px rgba(0, 0, 0, 0.32)',
+            duration: 0.35,
+            ease: 'back.out(2)'
+          }, 1.35);
+
+          tl.to(croppedPhoto, {
+            scale: 1,
+            opacity: 1,
+            boxShadow: '0 0 16px rgba(242, 207, 69, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28)',
+            duration: 0.4,
+            ease: 'back.out(2)'
+          }, 1.35);
+
+          tl.to(ratioBadge, { x: 0, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, 1.55);
+
+          // 4. Centerpiece impact
+          tl.fromTo(statEl, { scale: 0.85 }, { scale: 1.15, duration: 0.3, ease: 'back.out(2)' }, 1.9)
+            .to(statEl, { scale: 1, duration: 0.25 }, 2.2);
+
+        } else if (key === 'merge') {
+          var s1 = cardEl.querySelector('.sheet-1');
+          var s2 = cardEl.querySelector('.sheet-2');
+          var s3 = cardEl.querySelector('.sheet-3');
+          var arrow = cardEl.querySelector('.spc-arrow');
+          var dossier = cardEl.querySelector('.spc-doc-merged');
+          var slices = cardEl.querySelectorAll('.slice-item');
+          var stamp = cardEl.querySelector('.doc-merged-stamp');
+          var statEl = cardEl.querySelector('.spc-stat-highlight');
+          var pageBadge = cardEl.querySelector('.doc-page-count');
+          var stage = cardEl.querySelector('.spc-stage');
+          var leftStack = cardEl.querySelector('.spc-merge-source-stack');
+          var leftLabels = cardEl.querySelectorAll('.spc-col:first-child .spc-label, .spc-col:first-child .spc-value');
+          var rightLabels = cardEl.querySelectorAll('.spc-col:last-child .spc-label, .spc-col:last-child .spc-value');
+
+          // Reset all elements cleanly FIRST so layout coordinates are in default rest state
+          gsap.set([s1, s2, s3], { clearProps: 'all' });
+          gsap.set([leftStack, leftLabels, rightLabels, arrow, dossier, slices, stamp], { clearProps: 'all' });
+          if (pageBadge) gsap.set(pageBadge, { clearProps: 'all' });
+          if (statEl) gsap.set(statEl, { clearProps: 'all' });
+          gsap.set(s1, { x: -14, y: -10, rotate: -7, opacity: 1, scale: 1, zIndex: 1 });
+          gsap.set(s2, { x: 14, y: 0, rotate: 5, opacity: 1, scale: 1, zIndex: 2 });
+          gsap.set(s3, { x: -8, y: 10, rotate: -4, opacity: 1, scale: 1, zIndex: 3 });
+          gsap.set(dossier, { x: 0, scale: 0.95, opacity: 0.4, boxShadow: '0 4px 12px rgba(0,0,0,0.15)' });
+          gsap.set(slices, { x: -32, opacity: 0 });
+          gsap.set(stamp, { scale: 2.8, rotate: -18, opacity: 0 });
+          gsap.set(arrow, { x: 0, scale: 1, color: '', opacity: 1 });
+          gsap.set([leftStack, leftLabels, rightLabels], { opacity: 1, x: 0 });
+          if (pageBadge) gsap.set(pageBadge, { scale: 1 });
+
+          // Compute exact deltas
+          var shifts = computeStageShifts(stage, leftStack, dossier);
+          var leftShift = shifts.leftShift;
+          var rightShift = shifts.rightShift;
+
+          // 1. Physical pile-up: 3 separate loose files gather smoothly into one aligned stack on left
+          tl.to(s1, { x: 5, y: 34, rotate: -0.5, duration: 0.45, ease: 'power2.out' }, 0.2)
+            .to(s2, { x: 6, y: 36, rotate: 0.5, duration: 0.45, ease: 'power2.out' }, 0.2)
+            .to(s3, { x: 7, y: 38, rotate: 0, duration: 0.45, ease: 'power2.out' }, 0.2);
+
+          tl.to([s1, s2, s3], { scale: 1.06, duration: 0.12, ease: 'power1.out' }, 0.65)
+            .to([s1, s2, s3], { scale: 1, duration: 0.15, ease: 'back.out(2)' }, 0.77);
+
+          // 2. Convergence: Piled stack and unified dossier glide simultaneously into the center
+          tl.to([s1, s2, s3], {
+            x: '+=' + leftShift,
+            y: '-=6',
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.85);
+
+          tl.to(dossier, {
+            x: rightShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.85);
+
+          tl.to(rightLabels, {
+            x: rightShift,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.85);
+
+          tl.to([leftLabels, arrow], {
+            opacity: 0,
+            scale: 0.85,
+            duration: 0.45,
+            ease: 'power2.out'
+          }, 0.95);
+
+          // 3. Fusion at center: Pile dissolves into unified dossier
+          tl.to([s1, s2, s3], {
+            scaleX: 1.18,
+            scaleY: 1.35,
+            opacity: 0,
+            duration: 0.22,
+            ease: 'power2.out'
+          }, 1.45);
+
+          tl.to(dossier, {
+            opacity: 1,
+            scale: 1.08,
+            y: 0,
+            boxShadow: '0 0 32px rgba(242, 207, 69, 0.45), 0 16px 36px rgba(0, 0, 0, 0.32)',
+            duration: 0.35,
+            ease: 'back.out(2)'
+          }, 1.45);
+
+          tl.to(slices, {
+            x: 0,
+            opacity: 1,
+            stagger: 0.08,
+            duration: 0.3,
+            ease: 'back.out(2)'
+          }, 1.55);
+
+          if (pageBadge) {
+            tl.fromTo(pageBadge, { scale: 0.8 }, { scale: 1.25, backgroundColor: '#f2cf45', color: '#111', duration: 0.25, ease: 'back.out(2)' }, 1.7)
+              .to(pageBadge, { scale: 1, duration: 0.2 }, 1.95);
+          }
+
+          // 4. Centerpiece rubber stamp strikes down directly on centered dossier
+          tl.to(stamp, {
+            scale: 0.92,
+            rotate: 2,
+            opacity: 1,
+            duration: 0.26,
+            ease: 'power3.in'
+          }, 2.05)
+          .to(stamp, {
+            scale: 1,
+            rotate: 0,
+            duration: 0.45,
+            ease: 'elastic.out(1.2, 0.4)'
+          }, 2.31);
+
+          tl.fromTo(statEl, { scale: 0.85 }, { scale: 1.15, duration: 0.3, ease: 'back.out(2)' }, 2.3)
+            .to(statEl, { scale: 1, duration: 0.25 }, 2.6);
+
+        } else if (key === 'convert') {
+          var leftCol = cardEl.querySelector('.spc-col:first-child');
+          var rightCol = cardEl.querySelector('.spc-col:last-child');
+          var leftDoc = leftCol.querySelector('.spc-sheet-stack');
+          var rightDoc = rightCol.querySelector('.spc-sheet-stack');
+          var leftLabels = leftCol.querySelectorAll('.spc-label, .spc-value');
+          var rightLabels = rightCol.querySelectorAll('.spc-label, .spc-value');
+          var bars = cardEl.querySelectorAll('.slide-chart-preview .chart-bar');
+          var arrow = cardEl.querySelector('.spc-arrow');
+          var tileL4 = cardEl.querySelector('.tile-layer-4');
+          var tileL3 = cardEl.querySelector('.tile-layer-3');
+          var tileBack = cardEl.querySelector('.tile-back');
+          var tileFront = cardEl.querySelector('.tile-front');
+          var badge = cardEl.querySelector('.tile-front .img-ext-badge');
+          var statEl = cardEl.querySelector('.spc-stat-highlight');
+          var stage = cardEl.querySelector('.spc-stage');
+
+          // Reset all elements cleanly FIRST so layout coordinates are in default rest state
+          var allTiles = [tileL4, tileL3, tileBack, tileFront].filter(Boolean);
+          gsap.set([leftDoc, rightDoc, leftLabels, rightLabels, arrow, statEl], { clearProps: 'all' });
+          if (allTiles.length) gsap.set(allTiles, { clearProps: 'all' });
+          if (badge) gsap.set(badge, { clearProps: 'all' });
+          if (bars && bars.length) gsap.set(bars, { clearProps: 'all', scaleY: 0.1, transformOrigin: 'bottom' });
+          gsap.set(leftDoc, { x: 0, y: 0, opacity: 1, scale: 1 });
+          gsap.set(rightDoc, { x: 0, y: 0, opacity: 0.35, scale: 0.95 });
+          if (tileL4) gsap.set(tileL4, { x: 0, y: 0, rotate: 6, opacity: 0.2 });
+          if (tileL3) gsap.set(tileL3, { x: 0, y: 0, rotate: -3, opacity: 0.2 });
+          if (tileBack) gsap.set(tileBack, { x: 0, y: 0, rotate: 3, opacity: 0.2 });
+          if (tileFront) gsap.set(tileFront, { x: 0, y: 0, scale: 0.95, opacity: 0.3, rotate: -1 });
+          gsap.set(arrow, { x: 0, scale: 1, color: '', opacity: 1 });
+          gsap.set([leftLabels, rightLabels], { opacity: 1, x: 0 });
+          if (statEl) gsap.set(statEl, { scale: 1 });
+
+          // Compute exact deltas
+          var shifts = computeStageShifts(stage, leftDoc, rightDoc);
+          var leftShift = shifts.leftShift;
+          var rightShift = shifts.rightShift;
+
+          // 1. Chart bars grow & activate on the PDF presentation slide
+          tl.to(bars, { scaleY: 1, stagger: 0.08, duration: 0.45, ease: 'back.out(2)' }, 0.2);
+
+          // 2. Convergence: Slide and PNG pile glide simultaneously into center
+          tl.to(leftDoc, {
+            x: leftShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to(rightDoc, {
+            x: rightShift,
+            y: -6,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to(rightLabels, {
+            x: rightShift,
+            duration: 0.65,
+            ease: 'power2.inOut'
+          }, 0.75);
+
+          tl.to([leftLabels, arrow], {
+            opacity: 0,
+            scale: 0.85,
+            duration: 0.45,
+            ease: 'power2.out'
+          }, 0.85);
+
+          // Arrow spin
+          tl.fromTo(arrow, { rotate: 0 }, { rotate: 360, color: '#f2cf45', duration: 0.55, ease: 'power2.out' }, 0.75);
+
+          // 3. Fusion at center: Slide dissolves into multi-tile 16-page PNG deck fanning out forward in 3D
+          tl.to(leftDoc, { opacity: 0, scale: 1.08, duration: 0.22, ease: 'power2.out' }, 1.35);
+
+          tl.to(rightDoc, {
+            opacity: 1,
+            scale: 1.08,
+            y: 0,
+            boxShadow: '0 0 32px rgba(242, 207, 69, 0.45), 0 16px 36px rgba(0, 0, 0, 0.32)',
+            duration: 0.35,
+            ease: 'back.out(2)'
+          }, 1.35);
+
+          // Rich 4-layer 3D fan-out showcasing the 16 extracted pages
+          if (tileL4) {
+            tl.to(tileL4, { x: 26, y: -18, rotate: 15, opacity: 0.65, duration: 0.55, ease: 'power2.out' }, 1.35);
+          }
+          if (tileL3) {
+            tl.to(tileL3, { x: -18, y: -12, rotate: -9, opacity: 0.8, duration: 0.55, ease: 'power2.out' }, 1.35);
+          }
+          if (tileBack) {
+            tl.to(tileBack, { x: 18, y: -6, rotate: 6, opacity: 0.9, duration: 0.55, ease: 'power2.out' }, 1.35);
+          }
+          if (tileFront) {
+            tl.to(tileFront, {
+              x: -4,
+              y: 6,
+              scale: 1.02,
+              rotate: -1,
+              opacity: 1,
+              boxShadow: '0 16px 36px rgba(0,0,0,0.32), 0 0 20px rgba(242, 207, 69, 0.4)',
+              duration: 0.55,
+              ease: 'back.out(2)'
+            }, 1.35);
+          }
+
+          if (badge) {
+            tl.fromTo(badge, { scale: 0.85 }, { scale: 1.25, backgroundColor: '#f2cf45', color: '#111', duration: 0.25, ease: 'back.out(2)' }, 1.6)
+              .to(badge, { scale: 1, duration: 0.2 }, 1.85);
+          }
+
+          // 4. Centerpiece impact
+          tl.fromTo(statEl, { scale: 0.8 }, { scale: 1.15, duration: 0.3, ease: 'back.out(2)' }, 1.9)
+            .to(statEl, { scale: 1, duration: 0.25 }, 2.2);
+        }
+
+        return tl;
+      }
+
+      function runCardAnimation(key, cardEl) {
+        if (currentCardTimeline) {
+          currentCardTimeline.kill();
+          currentCardTimeline = null;
+        }
+        currentCardTimeline = buildCardTimeline(key, cardEl);
+      }
+
+      var transitionSafetyTimer = null;
+
+      function transitionToService(nextKey) {
+        if (isTransitioning) return;
+        if (nextKey === activeKey) return;
+
+        var currentCard = document.querySelector('.hero-widget-wrap .service-preview-card.active');
+        var nextCard = document.querySelector('.hero-widget-wrap .service-preview-card[data-card="' + nextKey + '"]');
+        if (!nextCard) return;
+
+        isTransitioning = true;
+        clearTimeout(animTimer);
+        clearTimeout(transitionSafetyTimer);
+        // Safety guard so cycle never gets stuck if a tab was backgrounded
+        transitionSafetyTimer = setTimeout(function () {
+          isTransitioning = false;
+        }, 1200);
+
+        activeKey = nextKey;
+        var idx = SERVICE_KEYS.indexOf(nextKey);
+        if (idx !== -1) currentIndex = idx;
+
+        // Smooth GSAP crossfade between cards (pure JS, zero CSS transition conflict)
+        if (window.gsap) {
+          if (currentCard && currentCard !== nextCard) {
+            gsap.to(currentCard, {
+              opacity: 0,
+              scale: 0.97,
+              duration: 0.45,
+              ease: 'power2.inOut',
+              onComplete: function () {
+                currentCard.classList.remove('active');
+                gsap.set(currentCard, { clearProps: 'all' });
+              }
+            });
+
+            gsap.set(nextCard, { opacity: 0, scale: 0.97, visibility: 'visible' });
+            nextCard.classList.add('active');
+            gsap.to(nextCard, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.45,
+              ease: 'power2.out',
+              onComplete: function () {
+                isTransitioning = false;
+                clearTimeout(transitionSafetyTimer);
+                scheduleNextTransition();
+              }
+            });
+
+            runCardAnimation(nextKey, nextCard);
+            typeHeading(SERVICE_TITLES[nextKey]);
+          } else {
+            gsap.set(nextCard, { opacity: 0, scale: 0.97, visibility: 'visible' });
+            nextCard.classList.add('active');
+            gsap.to(nextCard, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.45,
+              ease: 'power2.out',
+              onComplete: function () {
+                isTransitioning = false;
+                clearTimeout(transitionSafetyTimer);
+                scheduleNextTransition();
+              }
+            });
+            runCardAnimation(nextKey, nextCard);
+            typeHeading(SERVICE_TITLES[nextKey]);
+          }
+        } else {
+          // Fallback if GSAP is not loaded
+          if (currentCard) currentCard.classList.remove('active');
+          nextCard.classList.add('active');
+          isTransitioning = false;
+          typeHeading(SERVICE_TITLES[nextKey]);
+          scheduleNextTransition();
+        }
+      }
+
+      function scheduleNextTransition() {
+        clearTimeout(animTimer);
+        var duration = CARD_DURATIONS[activeKey] || 4800;
+        // Start backspacing 450ms before card change so backspacing completes as card crossfade begins
+        var backspaceDelay = Math.max(1200, duration - 450);
+
+        animTimer = setTimeout(function () {
+          var nextIndex = (currentIndex + 1) % SERVICE_KEYS.length;
+          var nextKey = SERVICE_KEYS[nextIndex];
+          backspaceHeading(function () {
+            transitionToService(nextKey);
+          });
+        }, backspaceDelay);
+      }
+
+      // Initialize initial card animation and typewriter on load
+      var initialCard = document.querySelector('.hero-widget-wrap .service-preview-card.active');
+      if (initialCard) {
+        runCardAnimation(activeKey, initialCard);
+        typeHeading(SERVICE_TITLES[activeKey]);
+      }
+      scheduleNextTransition();
+
+      // Animate Feature Section cards identically to the Hero cards (looping while visible)
+      var featureCards = document.querySelectorAll('.features-section .service-preview-card[data-feature-card]');
+      if (featureCards.length && window.gsap) {
+        var featureTimelines = new Map();
+
+        function startFeatureCard(cardEl) {
+          if (!cardEl || cardEl.offsetParent === null) return;
+          var key = cardEl.getAttribute('data-feature-card');
+          if (!key) return;
+          var prev = featureTimelines.get(cardEl);
+          if (prev) prev.kill();
+          var tl = buildCardTimeline(key, cardEl, { repeat: -1, repeatDelay: 2.0 });
+          if (tl) featureTimelines.set(cardEl, tl);
+        }
+
+        function stopFeatureCard(cardEl) {
+          var tl = featureTimelines.get(cardEl);
+          if (tl) {
+            tl.kill();
+            featureTimelines.delete(cardEl);
+          }
+        }
+
+        if ('IntersectionObserver' in window) {
+          var featureObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                startFeatureCard(entry.target);
+              } else {
+                stopFeatureCard(entry.target);
+              }
+            });
+          }, { threshold: 0.2 });
+
+          featureCards.forEach(function (cardEl) {
+            featureObserver.observe(cardEl);
+          });
+        } else {
+          featureCards.forEach(startFeatureCard);
+        }
+      }
+    })();
 
     // Theme Management: Align with system until user toggles it
     (function () {

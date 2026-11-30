@@ -10,6 +10,7 @@ import { downloadBlob, saveMultipleBlobs, shareBlob, shareMultipleBlobs } from '
 import { parsePageRange } from '../../core/processors/image-encoders';
 import type { GalleryItem } from '../ui/ImageGalleryModal';
 import { Button } from '../ui/Button';
+import { OnlineAppRecommendation } from '../ui/OnlineAppRecommendation';
 import { FEATURE_FLAGS } from '../../core/config/feature-flags';
 import {
   Play,
@@ -784,6 +785,9 @@ export const OptionsPanel: React.FC<OptionsPanelProps> = ({
         >
           Convert other
         </Button>
+
+        {/* Online Mode: Recommend downloading the standalone desktop/mobile app */}
+        <OnlineAppRecommendation className="mt-3" />
       </div>
     );
   }
@@ -916,6 +920,8 @@ export const OptionsPanel: React.FC<OptionsPanelProps> = ({
                 Share
               </Button>
             </div>
+            {/* Online Mode: Recommend downloading the standalone desktop/mobile app */}
+            <OnlineAppRecommendation className="mt-3" />
           </>
         ) : (
           <Button

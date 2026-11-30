@@ -20,6 +20,7 @@ import { validateFile, formatBytes, readFileAsArrayBuffer } from '../../core/fil
 import { toUserFacingError, type UserFacingError } from '../../core/errors';
 import { downloadBlob, shareBlob, isMobileApp } from '../../core/processors/download';
 import { Button } from '../../components/ui/Button';
+import { OnlineAppRecommendation } from '../../components/ui/OnlineAppRecommendation';
 import { ClearWarningBanner } from '../../components/ui/ClearWarningBanner';
 import { DedicatedCropper } from './DedicatedCropper';
 import { ZoomableResultImage } from './ZoomableResultImage';
@@ -506,6 +507,9 @@ export const ResizerShowcase: React.FC<ResizerShowcaseProps> = ({
                 Resize another
               </Button>
             </div>
+
+            {/* Online Mode: Recommend downloading the standalone desktop/mobile app */}
+            <OnlineAppRecommendation className="mt-4" />
           </div>
         </div>
       )}

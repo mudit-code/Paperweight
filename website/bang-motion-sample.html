@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<!--
+  Paperweight Cinematic Motion Graphic Promo (Bang Motion Engine v2.0)
+  Dual-Theme Support (Dark / Light Desk) · Procedural 60 FPS Canvas Background · Deterministic GSAP Timeline
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paperweight — Cinematic Promo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       THEME VARIABLES (DARK DESK DEFAULT / LIGHT DESK SWITCHABLE)
+       ========================================================================== */
+    :root, [data-theme="dark"] {
+      --bg: #151517;
+      --bg-radial: radial-gradient(circle at 50% 22%, #222228 0%, #151517 72%);
+      --surface: #1F1F22;
+      --surface-elevated: #27272B;
+      --border: #34343A;
+      --border-subtle: #28282E;
+      --border-lit: rgba(242, 209, 75, 0.45);
+      --gold: #F2D14B;
+      --gold-dark: #D97706;
+      --gold-glow: rgba(242, 209, 75, 0.22);
+      --gold-contrast: #151517;
+      --green: #2ECC71;
+      --green-bg: rgba(46, 204, 113, 0.14);
+      --green-border: rgba(46, 204, 113, 0.35);
+      --paper-sheet: #F7F5EF;
+      --paper-back: #E9E8E4;
+      --paper-lines: #DFDCD4;
+      --ink: #ECEAE4;
+      --ink-pure: #FFFFFF;
+      --muted: #A9A79F;
+      --faint: #6A6860;
+      --card-shadow: 0 35px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+      --hud-bg: rgba(31, 31, 34, 0.88);
+      --grid-dot: rgba(242, 209, 75, 0.08);
+      --grid-line: rgba(255, 255, 255, 0.03);
+    }
+
+    [data-theme="light"] {
+      --bg: #E9E8E4;
+      --bg-radial: radial-gradient(circle at 50% 22%, #F4F2EC 0%, #E9E8E4 75%);
+      --surface: #F7F5EF;
+      --surface-elevated: #FFFFFF;
+      --border: #CFCCC3;
+      --border-subtle: #DFDCD4;
+      --border-lit: rgba(217, 119, 6, 0.4);
+      --gold: #F2D14B;
+      --gold-dark: #B45309;
+      --gold-glow: rgba(242, 209, 75, 0.32);
+      --gold-contrast: #151517;
+      --green: #15803D;
+      --green-bg: rgba(21, 128, 61, 0.12);
+      --green-border: rgba(21, 128, 61, 0.3);
+      --paper-sheet: #FFFFFF;
+      --paper-back: #E9E8E4;
+      --paper-lines: #D2CFC6;
+      --ink: #1A1A1C;
+      --ink-pure: #151517;
+      --muted: #55534D;
+      --faint: #8A8780;
+      --card-shadow: 0 20px 50px rgba(26, 26, 28, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+      --hud-bg: rgba(247, 245, 239, 0.92);
+      --grid-dot: rgba(21, 21, 23, 0.06);
+      --grid-line: rgba(21, 21, 23, 0.035);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #000;
+      overflow: hidden;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      color: var(--ink);
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    /* Fixed 1920x1080 Stage scaled to viewport */
+    #stage {
+      position: fixed;
+      left: 50%; top: 50%;
+      width: 1920px; height: 1080px;
+      transform: translate(-50%, -50%) scale(1);
+      overflow: hidden;
+      background: var(--bg-radial);
+      transform-origin: center center;
+      transition: background 0.35s ease;
+    }
+
+    /* 3D World Camera Rig */
+    #world {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      perspective: 1400px;
+      will-change: transform;
+    }
+
+    /* Procedural Dynamic Background Canvas */
+    #bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px; height: 1080px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Dynamic Ambient Radial Light Flare */
+    .ambient-glow {
+      position: absolute;
+      top: -160px; left: 50%;
+      transform: translateX(-50%);
+      width: 1400px; height: 800px;
+      background: radial-gradient(circle, var(--gold-glow) 0%, transparent 68%);
+      opacity: 0.6;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Noise Texture */
+    .grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 3;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* ==========================================================================
+       HUD CONTROLS & THEME TOGGLE
+       ========================================================================== */
+    .hud-top {
+      position: absolute;
+      top: 48px; left: 72px; right: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 18px;
+      background: var(--hud-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .hud-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hud-logo {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .live-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    /* Theme Toggle Pill in HUD */
+    .theme-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      background: var(--hud-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      transition: all 0.2s ease;
+    }
+    .theme-pill-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .theme-icon {
+      width: 14px; height: 14px;
+    }
+
+    /* ==========================================================================
+       KINETIC HEADERS
+       ========================================================================== */
+    .opener-wrap {
+      position: absolute;
+      top: 135px; left: 0; width: 100%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .claim-block {
+      position: absolute;
+      top: 0; left: 0; width: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+    }
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.22em;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    [data-theme="dark"] .kicker {
+      color: var(--gold);
+    }
+    .main-claim {
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink-pure);
+    }
+    .gold-word {
+      color: var(--gold-dark);
+      display: inline-block;
+    }
+    [data-theme="dark"] .gold-word {
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       3D CENTRAL VAULT STAGE
+       ========================================================================== */
+    .hero-stage {
+      position: absolute;
+      left: 50%; top: 58%;
+      transform: translate(-50%, -50%);
+      width: 1020px; height: 580px;
+      transform-style: preserve-3d;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 10;
+    }
+
+    .doc-vault {
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .vault-header {
+      height: 56px;
+      background: rgba(0,0,0,0.03);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+    }
+    [data-theme="dark"] .vault-header {
+      background: rgba(255,255,255,0.02);
+    }
+    .vault-dots {
+      display: flex;
+      gap: 9px;
+    }
+    .v-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.4;
+    }
+
+    .vault-content {
+      position: relative;
+      height: calc(100% - 56px);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vault-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Act 1: Raw Document Capsule */
+    .raw-doc-card {
+      width: 440px; height: 360px;
+      background: rgba(0,0,0,0.02);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--muted);
+    }
+    [data-theme="dark"] .raw-doc-card {
+      background: rgba(255,255,255,0.02);
+    }
+    .raw-icon {
+      width: 68px; height: 68px;
+      border-radius: 18px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-lit);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-dark);
+    }
+    [data-theme="dark"] .raw-icon {
+      color: var(--gold);
+    }
+
+    /* Act 2: Document Scanner */
+    .paper-sheet {
+      width: 460px; height: 390px;
+      background: var(--paper-sheet);
+      color: var(--ink);
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transform: rotate(-4deg);
+      border: 1px solid var(--border-subtle);
+    }
+    .paper-line {
+      height: 10px; background: var(--paper-lines); border-radius: 5px; margin-bottom: 14px;
+    }
+    .paper-line.short { width: 55%; }
+    .paper-line.gold { background: var(--gold); width: 80%; }
+    .scan-beam {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 4px;
+      background: var(--gold);
+      box-shadow: 0 0 24px 6px var(--gold);
+      opacity: 0;
+    }
+    .scan-corner {
+      position: absolute;
+      width: 26px; height: 26px;
+      border: 3.5px solid var(--gold);
+      opacity: 0;
+    }
+    .corner-tl { top: -6px; left: -6px; border-right: none; border-bottom: none; }
+    .corner-tr { top: -6px; right: -6px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: -6px; left: -6px; border-right: none; border-top: none; }
+    .corner-br { bottom: -6px; right: -6px; border-left: none; border-top: none; }
+    .scan-coords {
+      position: absolute;
+      bottom: 12px; right: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--faint);
+      letter-spacing: 0.1em;
+    }
+
+    /* Act 3: Calibrated Compressor */
+    .compress-box {
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .compress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .metric-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .metric-saved {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 24px;
+      color: var(--green);
+      font-weight: 700;
+      background: var(--green-bg);
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--green-border);
+    }
+    .slider-track {
+      width: 100%; height: 18px;
+      background: var(--border);
+      border-radius: 9px;
+      position: relative;
+    }
+    .slider-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 100%;
+      background: var(--gold);
+      border-radius: 9px;
+    }
+    .slider-thumb {
+      position: absolute;
+      top: 50%; left: 100%;
+      transform: translate(-50%, -50%);
+      width: 36px; height: 36px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    /* Act 4: Universal Converter */
+    .convert-box {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .format-chip {
+      width: 190px; height: 210px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 24px;
+      transform-style: preserve-3d;
+      box-shadow: var(--card-shadow);
+      color: var(--ink);
+    }
+    .format-icon {
+      width: 58px; height: 58px;
+      border-radius: 15px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-lit);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-dark);
+    }
+    [data-theme="dark"] .format-icon {
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       ACT 5: GRAND CLIMAX & BRAND REVEAL
+       ========================================================================== */
+    .brand-climax {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .brand-logo-wrap {
+      width: 160px; height: 160px;
+      margin-bottom: 30px;
+      filter: drop-shadow(0 0 60px rgba(242, 209, 75, 0.45));
+    }
+    .brand-title {
+      font-size: 88px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+      color: var(--ink-pure);
+    }
+    .brand-tagline {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 21px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+    .brand-pills {
+      display: flex;
+      gap: 18px;
+    }
+    .brand-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    .brand-pill.gold {
+      background: var(--gold);
+      color: var(--gold-contrast);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Debug Scrubber */
+    #ui {
+      position: fixed;
+      bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--hud-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 24px;
+      display: none;
+      align-items: center;
+      gap: 16px;
+      z-index: 9999;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    #ui.on { display: flex; }
+    #scrub {
+      width: 520px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .btn-ctrl {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+    .btn-ctrl:hover { border-color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <div id="stage">
+    <div id="world">
+      <!-- Procedural High-Performance Background Canvas -->
+      <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+      <div class="ambient-glow" id="glow"></div>
+      <div class="grain"></div>
+
+      <!-- HUD Top Bar with Theme Toggle -->
+      <div class="hud-top">
+        <div class="hud-badge">
+          <div class="hud-brand-group">
+            <svg class="hud-logo" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="7" fill="#F2D14B" stroke="#151517" stroke-opacity="0.16" stroke-width="0.75"/>
+              <rect x="4" y="17.5" width="24" height="9.5" rx="1.5" fill="#E9E8E4" transform="rotate(-2 16 22)"/>
+              <rect x="4.5" y="18.5" width="23" height="8.5" rx="1.5" fill="#F7F5EF"/>
+              <rect x="6.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#1F1F22"/>
+              <rect x="13" y="21" width="12" height="1.5" rx="0.75" fill="#A9A79F"/>
+              <rect x="13" y="23.5" width="8" height="1.5" rx="0.75" fill="#A9A79F"/>
+              <ellipse cx="16" cy="18.5" rx="11" ry="1.5" fill="#151517" opacity="0.45"/>
+              <path d="M12 12V8.5C12 6.6 13.8 5 16 5C18.2 5 20 6.6 20 8.5V12" stroke="#1F1F22" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M13.5 8C14.2 6.8 15.1 6.2 16 6.2C16.9 6.2 17.8 6.8 18.5 8" stroke="#6B6964" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M9.5 12H22.5L26 18.5H6L9.5 12Z" fill="#1F1F22" stroke="#151517" stroke-width="0.75"/>
+              <line x1="10" y1="12.5" x2="22" y2="12.5" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="0.9" stroke-linecap="round"/>
+              <path d="M14 14.5L16 16.5L18 14.5" stroke="#F2D14B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="16" y1="13.5" x2="16" y2="15" stroke="#F2D14B" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>PAPERWEIGHT · 100% LOCAL</span>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button type="button" class="theme-pill-btn" id="theme-toggle" title="Switch between Light and Dark Desk theme">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span id="theme-label">Light Mode</span>
+          </button>
+
+          <div class="hud-badge">
+            <span id="act-tag">ACT 01 // DECENTRALIZED VAULT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Text Overhead (Claims 1 to 4) -->
+      <div class="opener-wrap">
+        <div class="claim-block" id="claim-1">
+          <div class="kicker">ZERO CLOUD · ZERO TELEMETRY</div>
+          <h1 class="main-claim">Your documents <span class="gold-word">never leave</span> your device.</h1>
+        </div>
+        <div class="claim-block" id="claim-2">
+          <div class="kicker">SMART HARDWARE SCANNER</div>
+          <h1 class="main-claim">Edge detection with <span class="gold-word">hardware acceleration</span>.</h1>
+        </div>
+        <div class="claim-block" id="claim-3">
+          <div class="kicker">CALIBRATED COMPRESSOR</div>
+          <h1 class="main-claim">Crush PDFs up to <span class="gold-word">93% smaller</span> offline.</h1>
+        </div>
+        <div class="claim-block" id="claim-4">
+          <div class="kicker">UNIVERSAL CONVERTER</div>
+          <h1 class="main-claim">PDFs, Images, and Merges. <span class="gold-word">One unified suite</span>.</h1>
+        </div>
+      </div>
+
+      <!-- 3D Central Hero Stage -->
+      <div class="hero-stage" id="hero-stage">
+        <div class="doc-vault" id="vault">
+          <div class="vault-header">
+            <div class="vault-dots">
+              <span class="v-dot"></span>
+              <span class="v-dot"></span>
+              <span class="v-dot"></span>
+            </div>
+            <span id="v-title">SECURE_DRAFT.PDF · 12.8 MB</span>
+            <span style="color: var(--gold);" id="v-status">OFFLINE SANDBOX</span>
+          </div>
+
+          <div class="vault-content">
+            <!-- Act 1: Raw Document Capsule -->
+            <div class="vault-layer" id="layer-raw">
+              <div class="raw-doc-card">
+                <div class="raw-icon">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <span>UNPROCESSED RAW ASSET</span>
+                <span style="font-size: 13px; color: var(--gold-dark);" id="vault-pill-raw">STANDBY FOR LOCAL PIPELINE</span>
+              </div>
+            </div>
+
+            <!-- Act 2: Scanner -->
+            <div class="vault-layer" id="layer-scanner">
+              <div class="paper-sheet" id="paper-sheet">
+                <div class="scan-corner corner-tl"></div>
+                <div class="scan-corner corner-tr"></div>
+                <div class="scan-corner corner-bl"></div>
+                <div class="scan-corner corner-br"></div>
+                <div class="scan-beam" id="scan-beam"></div>
+
+                <div class="paper-line gold" style="height: 18px; margin-bottom: 24px;"></div>
+                <div class="paper-line"></div>
+                <div class="paper-line"></div>
+                <div class="paper-line short"></div>
+                <div class="paper-line" style="margin-top: 32px;"></div>
+                <div class="paper-line short"></div>
+
+                <div class="scan-coords">[P1: 124, 82] [P2: 890, 74] [P3: 914, 480] [P4: 98, 492]</div>
+              </div>
+            </div>
+
+            <!-- Act 3: Compressor -->
+            <div class="vault-layer" id="layer-compressor">
+              <div class="compress-box">
+                <div class="compress-row">
+                  <div>
+                    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); margin-bottom: 4px;">LOCAL DENSITY</div>
+                    <div class="metric-badge" id="compress-pct">40% BALANCED</div>
+                  </div>
+                  <div>
+                    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); margin-bottom: 4px;">SAVINGS</div>
+                    <div class="metric-saved" id="compress-saved">-93% REDUCED</div>
+                  </div>
+                  <div style="text-align: right;">
+                    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); margin-bottom: 4px;">FINAL SIZE</div>
+                    <div class="metric-badge" style="color: var(--gold-dark);" id="compress-size">898 KB</div>
+                  </div>
+                </div>
+
+                <div class="slider-track">
+                  <div class="slider-fill" id="slider-fill"></div>
+                  <div class="slider-thumb" id="slider-thumb"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Act 4: Converter -->
+            <div class="vault-layer" id="layer-converter">
+              <div class="convert-box">
+                <div class="format-chip" id="chip-pdf">
+                  <div class="format-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  </div>
+                  <span>.PDF</span>
+                </div>
+                <div class="format-chip" id="chip-arrow" style="width: 84px; height: 84px; border-radius: 50%;">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--gold-dark)" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+                <div class="format-chip" id="chip-img">
+                  <div class="format-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  </div>
+                  <span>.PNG / .JPG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Act 5: Climax & Official Paperweight Logo -->
+      <div class="brand-climax" id="brand-climax">
+        <div class="brand-logo-wrap" id="brand-logo-anim">
+          <svg viewBox="0 0 32 32" width="160" height="160" role="img" aria-label="Official Paperweight Logo">
+            <defs>
+              <linearGradient id="opt1BodyLg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#27272B"/>
+                <stop offset="1" stop-color="#151517"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="7" fill="#F2D14B" stroke="#151517" stroke-opacity="0.16" stroke-width="0.75"/>
+            <rect x="4" y="17.5" width="24" height="9.5" rx="1.5" fill="#E9E8E4" transform="rotate(-2 16 22)"/>
+            <rect x="4.5" y="18.5" width="23" height="8.5" rx="1.5" fill="#F7F5EF"/>
+            <rect x="6.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#1F1F22"/>
+            <rect x="13" y="21" width="12" height="1.5" rx="0.75" fill="#A9A79F"/>
+            <rect x="13" y="23.5" width="8" height="1.5" rx="0.75" fill="#A9A79F"/>
+            <ellipse cx="16" cy="18.5" rx="11" ry="1.5" fill="#151517" opacity="0.45"/>
+            <path d="M12 12V8.5C12 6.6 13.8 5 16 5C18.2 5 20 6.6 20 8.5V12" stroke="#1F1F22" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M13.5 8C14.2 6.8 15.1 6.2 16 6.2C16.9 6.2 17.8 6.8 18.5 8" stroke="#6B6964" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M9.5 12H22.5L26 18.5H6L9.5 12Z" fill="url(#opt1BodyLg)" stroke="#151517" stroke-width="0.75" stroke-linejoin="round"/>
+            <line x1="10" y1="12.5" x2="22" y2="12.5" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M14 14.5L16 16.5L18 14.5" fill="none" stroke="#F2D14B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="16" y1="13.5" x2="16" y2="15" stroke="#F2D14B" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="brand-title">Paperweight</h2>
+        <p class="brand-tagline">Heavyweight Document Power · Zero Cloud Telemetry</p>
+        <div class="brand-pills">
+          <span class="brand-pill gold">Android APK</span>
+          <span class="brand-pill gold">Windows x64</span>
+          <span class="brand-pill">100% Client-Side Web</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scrub Controller -->
+  <div id="ui">
+    <button type="button" class="btn-ctrl" id="btn-play">Pause</button>
+    <button type="button" class="btn-ctrl" id="btn-restart">Restart</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0">
+    <span id="clock" style="min-width: 60px;">0.00s</span>
+  </div>
+
+  <script>
+    const DURATION = 18.0;
+    const Q = new URLSearchParams(location.search);
+    const $ = s => document.querySelector(s);
+
+    // ==========================================
+    // THEME CONTROLLER (LIGHT / DARK DESK)
+    // ==========================================
+    let currentTheme = Q.get('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+    const themeToggleBtn = $('#theme-toggle');
+    const themeLabel = $('#theme-label');
+
+    function updateThemeUI() {
+      if (currentTheme === 'dark') {
+        themeLabel.textContent = 'Light Mode';
+        $('#v-status').style.color = 'var(--gold)';
+        $('#compress-size').style.color = 'var(--gold)';
+        $('#chip-arrow svg').style.stroke = 'var(--gold)';
+        $('#vault-pill-raw').style.color = 'var(--gold)';
+      } else {
+        themeLabel.textContent = 'Dark Mode';
+        $('#v-status').style.color = 'var(--gold-dark)';
+        $('#compress-size').style.color = 'var(--gold-dark)';
+        $('#chip-arrow svg').style.stroke = 'var(--gold-dark)';
+        $('#vault-pill-raw').style.color = 'var(--gold-dark)';
+      }
+    }
+    updateThemeUI();
+
+    themeToggleBtn.onclick = () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      updateThemeUI();
+      renderBg(tl.time());
+    };
+
+    // ==========================================
+    // PROCEDURAL DYNAMIC BACKGROUND CANVAS
+    // Deterministic 60 FPS Canvas Flow Field
+    // ==========================================
+    const canvas = $('#bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Pre-calculate fixed deterministic nodes
+    const NUM_NODES = 42;
+    const nodes = [];
+    for (let i = 0; i < NUM_NODES; i++) {
+      nodes.push({
+        baseX: (Math.sin(i * 12.3) * 0.5 + 0.5) * 1920,
+        baseY: (Math.cos(i * 17.7) * 0.5 + 0.5) * 1080,
+        speedX: (Math.sin(i * 5.1) * 20 + 10),
+        speedY: (Math.cos(i * 7.3) * 20 + 10),
+        phase: i * 0.8,
+        radius: (i % 3 === 0 ? 3.5 : 2.0)
+      });
+    }
+
+    function renderBg(t) {
+      ctx.clearRect(0, 0, 1920, 1080);
+      const isDark = currentTheme === 'dark';
+
+      // 1. Technical Coordinate Grid with Depth Perspective
+      ctx.save();
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.028)' : 'rgba(21, 21, 23, 0.035)';
+      ctx.lineWidth = 1;
+
+      const gridSize = 64;
+      const offsetX = (t * 8) % gridSize;
+      const offsetY = (t * 4) % gridSize;
+
+      for (let x = -gridSize + offsetX; x <= 1920 + gridSize; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 1080);
+        ctx.stroke();
+      }
+      for (let y = -gridSize + offsetY; y <= 1080 + gridSize; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1920, y);
+        ctx.stroke();
+      }
+
+      // 2. Crosshair Grid Accents
+      ctx.fillStyle = isDark ? 'rgba(242, 209, 75, 0.22)' : 'rgba(217, 119, 6, 0.25)';
+      for (let x = 128 + offsetX; x < 1920; x += 256) {
+        for (let y = 128 + offsetY; y < 1080; y += 256) {
+          ctx.fillRect(x - 4, y - 0.5, 8, 1);
+          ctx.fillRect(x - 0.5, y - 4, 1, 8);
+        }
+      }
+
+      // 3. Flowing Constellation Nodes & Wave Lines
+      const currentNodes = nodes.map(n => {
+        const x = (n.baseX + Math.sin(t * 0.4 + n.phase) * n.speedX) % 1920;
+        const y = (n.baseY + Math.cos(t * 0.35 + n.phase) * n.speedY) % 1080;
+        return { x: x < 0 ? x + 1920 : x, y: y < 0 ? y + 1080 : y, r: n.radius };
+      });
+
+      // Connect neighboring nodes within proximity
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < currentNodes.length; i++) {
+        for (let j = i + 1; j < currentNodes.length; j++) {
+          const dx = currentNodes[i].x - currentNodes[j].x;
+          const dy = currentNodes[i].y - currentNodes[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 180) {
+            const alpha = (1 - dist / 180) * (isDark ? 0.08 : 0.05);
+            ctx.strokeStyle = isDark ? `rgba(242, 209, 75, ${alpha})` : `rgba(21, 21, 23, ${alpha})`;
+            ctx.beginPath();
+            ctx.moveTo(currentNodes[i].x, currentNodes[i].y);
+            ctx.lineTo(currentNodes[j].x, currentNodes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw node dots
+      for (const pt of currentNodes) {
+        ctx.fillStyle = isDark ? 'rgba(242, 209, 75, 0.4)' : 'rgba(217, 119, 6, 0.35)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Subtle Animated Radar Scanning Arc (Top Center)
+      const radarAngle = (t * 0.8) % (Math.PI * 2);
+      const cx = 960, cy = 0;
+      const grad = ctx.createRadialGradient(cx, cy, 50, cx, cy, 650);
+      grad.addColorStop(0, isDark ? 'rgba(242, 209, 75, 0.04)' : 'rgba(217, 119, 6, 0.03)');
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, 650, radarAngle - 0.4, radarAngle);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Responsive Auto Scaler
+    const stage = $('#stage');
+    const fit = () => {
+      const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+    };
+    window.addEventListener('resize', fit);
+    fit();
+
+    // Deterministic GSAP Timeline
+    const tl = gsap.timeline({ paused: true });
+
+    // References
+    const world = $('#world');
+    const heroStage = $('#hero-stage');
+    const glow = $('#glow');
+
+    // Initial States
+    tl.set(world, { z: 0, rotateX: 0, rotateY: 0, transformOrigin: 'center center' });
+    tl.set(heroStage, { autoAlpha: 0, y: 180, rotateX: 18, rotateY: -8, z: -100 });
+    tl.set('#claim-1', { autoAlpha: 0, y: 24 });
+    tl.set('#claim-2', { autoAlpha: 0, y: 24 });
+    tl.set('#claim-3', { autoAlpha: 0, y: 24 });
+    tl.set('#claim-4', { autoAlpha: 0, y: 24 });
+    tl.set('#layer-raw', { autoAlpha: 0 });
+    tl.set('#layer-scanner', { autoAlpha: 0 });
+    tl.set('#layer-compressor', { autoAlpha: 0 });
+    tl.set('#layer-converter', { autoAlpha: 0 });
+    tl.set('#brand-climax', { autoAlpha: 0 });
+
+    // ==========================================
+    // ACT 1: KINETIC HOOK & RAW VAULT (0.0s - 3.5s)
+    // ==========================================
+    tl.to('#claim-1', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power4.out' }, 0.2);
+    tl.to(heroStage, { autoAlpha: 1, y: 0, rotateX: 6, rotateY: -4, z: 0, duration: 1.2, ease: 'power3.out' }, 0.4);
+    tl.to('#layer-raw', { autoAlpha: 1, duration: 0.5 }, 0.7);
+
+    // Camera Breathing drift
+    tl.to(world, { z: 40, rotateX: 2, duration: 3.2, ease: 'sine.inOut' }, 0.4);
+
+    // ==========================================
+    // ACT 2: SCANNER & HARDWARE QUAD (3.5s - 7.0s)
+    // ==========================================
+    tl.to('#claim-1', { autoAlpha: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 3.3);
+    tl.to('#claim-2', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power4.out' }, 3.6);
+
+    tl.to('#layer-raw', { autoAlpha: 0, duration: 0.3 }, 3.4);
+    tl.to('#layer-scanner', { autoAlpha: 1, duration: 0.5 }, 3.5);
+
+    // Camera zoom & rotate to emphasize scanner
+    tl.to(heroStage, { rotateX: 0, rotateY: 8, scale: 1.08, duration: 1.2, ease: 'power2.inOut' }, 3.5);
+
+    // Paper unwarp animation
+    tl.fromTo('#paper-sheet', 
+      { rotate: -8, scale: 0.9, autoAlpha: 0 },
+      { rotate: 0, scale: 1, autoAlpha: 1, duration: 0.8, ease: 'power3.out' },
+      3.6
+    );
+
+    // Quad corners lock
+    tl.to('.scan-corner', { autoAlpha: 1, stagger: 0.08, duration: 0.35, ease: 'back.out(2)' }, 4.2);
+
+    // Laser sweep
+    tl.to('#scan-beam', { autoAlpha: 1, duration: 0.1 }, 4.4);
+    tl.fromTo('#scan-beam', { top: '0%' }, { top: '100%', duration: 1.8, ease: 'power1.inOut' }, 4.4);
+    tl.to('#scan-beam', { autoAlpha: 0, duration: 0.2 }, 6.2);
+
+    // Update tags
+    tl.set('#act-tag', { textContent: 'ACT 02 // HARDWARE SCANNER' }, 3.5);
+    tl.set('#v-title', { textContent: 'DOC_SCAN_01.JPG · PERSPECTIVE WARP' }, 3.5);
+    tl.set('#v-status', { textContent: 'AUTO-EDGE QUAD' }, 3.5);
+
+    // ==========================================
+    // ACT 3: CALIBRATED COMPRESSOR (7.0s - 11.0s)
+    // ==========================================
+    tl.to('#claim-2', { autoAlpha: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 6.8);
+    tl.to('#claim-3', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power4.out' }, 7.1);
+
+    tl.to('#layer-scanner', { autoAlpha: 0, duration: 0.3 }, 6.8);
+    tl.to('#layer-compressor', { autoAlpha: 1, duration: 0.5 }, 7.0);
+
+    tl.set('#act-tag', { textContent: 'ACT 03 // CALIBRATED COMPRESSION' }, 7.0);
+    tl.set('#v-title', { textContent: 'ANNUAL_REPORT_2026.PDF · 12.8 MB' }, 7.0);
+    tl.set('#v-status', { textContent: 'SIMD QUANTIZATION' }, 7.0);
+
+    // Camera shift to low angle
+    tl.to(heroStage, { rotateX: -4, rotateY: -6, scale: 1.05, duration: 1.2, ease: 'power2.inOut' }, 7.0);
+
+    // Slider motion
+    tl.fromTo('#slider-fill', { width: '100%' }, { width: '38%', duration: 2.2, ease: 'power2.inOut' }, 7.4);
+    tl.fromTo('#slider-thumb', { left: '100%' }, { left: '38%', duration: 2.2, ease: 'power2.inOut' }, 7.4);
+
+    // Metric numbers update
+    const numObj = { size: 12.8 };
+    tl.to(numObj, {
+      size: 0.89,
+      duration: 2.2,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        const el = $('#compress-size');
+        if (el) el.textContent = numObj.size < 1 ? (numObj.size * 1024).toFixed(0) + ' KB' : numObj.size.toFixed(1) + ' MB';
+      }
+    }, 7.4);
+
+    tl.fromTo('#compress-saved', { scale: 0.8 }, { scale: 1.15, repeat: 1, yoyo: true, duration: 0.35 }, 9.2);
+
+    // ==========================================
+    // ACT 4: UNIVERSAL CONVERTER (11.0s - 14.5s)
+    // ==========================================
+    tl.to('#claim-3', { autoAlpha: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 10.8);
+    tl.to('#claim-4', { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power4.out' }, 11.1);
+
+    tl.to('#layer-compressor', { autoAlpha: 0, duration: 0.3 }, 10.8);
+    tl.to('#layer-converter', { autoAlpha: 1, duration: 0.5 }, 11.0);
+
+    tl.set('#act-tag', { textContent: 'ACT 04 // UNIVERSAL CONVERTER' }, 11.0);
+    tl.set('#v-title', { textContent: 'FORMAT_CONVERTER · 60 FPS' }, 11.0);
+    tl.set('#v-status', { textContent: 'ZERO CLOUD' }, 11.0);
+
+    // 3D Chip entry
+    tl.fromTo('.format-chip', 
+      { y: 50, autoAlpha: 0, rotateX: 25 },
+      { y: 0, autoAlpha: 1, rotateX: 0, stagger: 0.14, duration: 0.7, ease: 'back.out(1.7)' },
+      11.1
+    );
+
+    // Gentle 3D orbit
+    tl.to('#chip-pdf', { rotateY: 16, z: 40, duration: 1.8, ease: 'sine.inOut' }, 11.8);
+    tl.to('#chip-img', { rotateY: -16, z: 40, duration: 1.8, ease: 'sine.inOut' }, 11.8);
+
+    // ==========================================
+    // ACT 5: CLIMAX & BRAND REVEAL (14.5s - 18.0s)
+    // ==========================================
+    tl.to('#claim-4', { autoAlpha: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 14.2);
+    tl.to(heroStage, { autoAlpha: 0, scale: 0.8, z: -150, duration: 0.6, ease: 'power3.in' }, 14.3);
+
+    tl.set('#act-tag', { textContent: 'PAPERWEIGHT v0.2.36' }, 14.5);
+    tl.to('#brand-climax', { autoAlpha: 1, duration: 0.4 }, 14.5);
+
+    // Camera deep push
+    tl.to(world, { z: 100, duration: 1.8, ease: 'power3.out' }, 14.5);
+
+    // Official Brand Logo Drop
+    tl.fromTo('#brand-logo-anim', 
+      { y: -320, scale: 2.2, autoAlpha: 0 },
+      { y: 0, scale: 1, autoAlpha: 1, duration: 0.8, ease: 'bounce.out' },
+      14.6
+    );
+
+    // Radial glow burst
+    tl.to(glow, { opacity: 1, scale: 1.35, duration: 0.5, ease: 'power2.out' }, 14.9);
+
+    // Title & Pills
+    tl.fromTo('.brand-title', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power4.out' }, 14.9);
+    tl.fromTo('.brand-tagline', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 15.1);
+    tl.fromTo('.brand-pill', 
+      { autoAlpha: 0, y: 20 },
+      { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.5, ease: 'power4.out' },
+      15.3
+    );
+
+    // Hold till end
+    tl.to({}, { duration: 2.7 }, 15.3);
+
+    // Infinite Loop
+    tl.eventCallback('onComplete', () => tl.play(0));
+
+    // ==========================================
+    // RENDER LOOP & FRAME SYNC
+    // ==========================================
+    const clock = $('#clock');
+    const scrub = $('#scrub');
+    const btnPlay = $('#btn-play');
+    let scrubbing = false;
+
+    function frame() {
+      const t = tl.time();
+      clock.textContent = t.toFixed(2) + 's';
+      if (!scrubbing) scrub.value = String((t / DURATION) * 1000);
+      renderBg(t);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    const toggle = () => {
+      if (tl.paused() || tl.progress() >= 1) {
+        if (tl.progress() >= 1) tl.progress(0);
+        tl.play();
+        btnPlay.textContent = 'Pause';
+      } else {
+        tl.pause();
+        btnPlay.textContent = 'Play';
+      }
+    };
+
+    btnPlay.onclick = toggle;
+    $('#btn-restart').onclick = () => { tl.pause(0); tl.play(); btnPlay.textContent = 'Pause'; };
+    scrub.addEventListener('pointerdown', () => { scrubbing = true; tl.pause(); btnPlay.textContent = 'Play'; });
+    window.addEventListener('pointerup', () => scrubbing = false);
+    scrub.addEventListener('input', () => { 
+      tl.pause(); 
+      const t = (scrub.value / 1000) * DURATION;
+      tl.time(t);
+      renderBg(t);
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space') { e.preventDefault(); toggle(); }
+      if (/^[rR]$/.test(e.key)) { tl.pause(0); tl.play(); }
+      if (/^[hH]$/.test(e.key)) { $('#ui').classList.toggle('on'); }
+    });
+
+    if (Q.has('debug')) $('#ui').classList.add('on');
+
+    // Export hook for headless capture
+    window.OPENER = {
+      tl,
+      seek: (t) => {
+        tl.pause(t);
+        if (gsap.ticker.tick) gsap.ticker.tick();
+        renderBg(t);
+      }
+    };
+
+    document.fonts.ready.then(() => {
+      if (!Q.has('clean')) tl.play(0);
+    });
+  </script>
+</body>
+</html>

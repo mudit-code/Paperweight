@@ -1,0 +1,2509 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<!--
+  Paperweight — Cinematic Motion Graphic Promo (English Edition)
+  Engine: Bang Motion 3D World & Procedural Canvas
+  Audio: Jon (Natural Storyteller) · ~38s
+  Palette: Highlighter Canary (#F2D14B) & Graphite Desk (#151517)
+  100% Visual-to-Voice Synchronized Motion Graphics
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paperweight — English Cinematic Promo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #151517;
+      --bg-radial: radial-gradient(circle at 50% 22%, #222228 0%, #151517 72%);
+      --surface: #1F1F22;
+      --surface-elevated: #27272B;
+      --border: #34343A;
+      --border-subtle: #28282E;
+      --border-lit: rgba(242, 209, 75, 0.45);
+      --gold: #F2D14B;
+      --gold-dark: #D97706;
+      --gold-glow: rgba(242, 209, 75, 0.22);
+      --gold-contrast: #151517;
+      --green: #2ECC71;
+      --green-bg: rgba(46, 204, 113, 0.14);
+      --green-border: rgba(46, 204, 113, 0.35);
+      --red: #FF4B4B;
+      --red-bg: rgba(255, 75, 75, 0.12);
+      --red-border: rgba(255, 75, 75, 0.35);
+      --paper-sheet: #F7F5EF;
+      --paper-lines: #DFDCD4;
+      --ink: #ECEAE4;
+      --ink-pure: #FFFFFF;
+      --muted: #A9A79F;
+      --faint: #6A6860;
+      --card-shadow: 0 35px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+      --hud-bg: rgba(31, 31, 34, 0.88);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #000;
+      overflow: hidden;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    #stage {
+      position: fixed;
+      left: 50%; top: 50%;
+      width: 1920px; height: 1080px;
+      transform: translate(-50%, -50%) scale(1);
+      overflow: hidden;
+      background: var(--bg-radial);
+      transform-origin: center center;
+    }
+
+    #world {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      perspective: 1400px;
+      will-change: transform;
+    }
+
+    #bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px; height: 1080px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      top: -160px; left: 50%;
+      transform: translateX(-50%);
+      width: 1400px; height: 800px;
+      background: radial-gradient(circle, var(--gold-glow) 0%, transparent 68%);
+      opacity: 0.6;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 3;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* HUD Top Bar */
+    .hud-top {
+      position: absolute;
+      top: 48px; left: 72px; right: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 18px;
+      background: var(--hud-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .hud-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hud-logo {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .live-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+    .live-dot.warn {
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      background: var(--hud-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      transition: all 0.2s ease;
+    }
+    .audio-btn:hover, .audio-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    
+    /* Kinetic Reel Captions (Voiceover-Synced Live Appearance) */
+    .kinetic-caption-wrap {
+      position: absolute;
+      top: 64px; left: 0; width: 100%;
+      height: 240px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      z-index: 90;
+    }
+    .cap-group {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transform-origin: center center;
+      gap: 6px;
+    }
+    .cap-top, .cap-hero, .cap-bottom {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 8px 30px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.92);
+      transform-origin: center center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0;
+      padding: 0 12px;
+    }
+    .cap-top.gold, .cap-hero.gold, .cap-bottom.gold {
+      color: var(--gold);
+      text-shadow: 0 0 35px rgba(242, 209, 75, 0.5), 0 4px 18px rgba(0, 0, 0, 0.95);
+    }
+    .cap-top.red, .cap-hero.red, .cap-bottom.red {
+      color: var(--red);
+      text-shadow: 0 0 35px rgba(255, 82, 82, 0.5), 0 4px 18px rgba(0, 0, 0, 0.95);
+    }
+    .cap-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 16px var(--gold);
+      flex-shrink: 0;
+    }
+    .cap-dot.red {
+      background: var(--red);
+      box-shadow: 0 0 16px var(--red);
+    }
+
+    /* Scene 1: The Dilemma (Stuck Document Cards) */
+    .dilemma-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 44px 30px;
+    }
+    .dilemma-card {
+      width: 640px;
+      padding: 22px 28px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .dilemma-card.warning {
+      border-color: rgba(255, 82, 82, 0.4);
+      background: linear-gradient(135deg, rgba(255, 82, 82, 0.08) 0%, var(--surface-elevated) 100%);
+    }
+    .dilemma-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dilemma-icon.amber {
+      background: rgba(242, 209, 75, 0.12);
+      border-color: rgba(242, 209, 75, 0.35);
+      color: var(--gold);
+    }
+    .dilemma-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dilemma-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ECEAE4;
+    }
+    .dilemma-tags {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .d-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .d-tag.red {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .d-tag.amber {
+      background: rgba(242, 209, 75, 0.12);
+      color: var(--gold);
+      border: 1px solid rgba(242, 209, 75, 0.35);
+    }
+    .d-tag.muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+        /* Scene 3: Three Sensitive Document Cards Stack (Positioned Right Below Dropbox) */
+    .drag-doc-stack {
+      position: absolute;
+      top: 410px; left: 50%;
+      transform: translateX(-50%);
+      width: 440px; height: 160px;
+      z-index: 55;
+      pointer-events: none;
+    }
+    .doc-stack-item {
+      position: absolute;
+      top: 0; left: 0; width: 100%;
+      padding: 14px 20px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+      opacity: 0;
+      visibility: hidden;
+      transform-origin: center center;
+    }
+    .doc-stack-item.sensitive {
+      border-color: var(--red-border);
+    }
+
+
+    /* 3D Central Hero Stage */
+    .hero-stage {
+      position: absolute;
+      left: 50%; top: 58%;
+      transform: translate(-50%, -50%);
+      width: 1060px; height: 600px;
+      transform-style: preserve-3d;
+      z-index: 10;
+    }
+
+    .doc-vault {
+      position: absolute;
+      inset: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: border-color 0.4s ease;
+    }
+    .doc-vault.warn-mode { border-color: rgba(255, 75, 75, 0.4); }
+
+    .vault-header {
+      height: 54px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+    }
+    .vault-dots { display: flex; gap: 8px; }
+    .v-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--muted); opacity: 0.4; }
+    .v-dot.red { background: #FF5F56; opacity: 1; }
+    .v-dot.yellow { background: #FFBD2E; opacity: 1; }
+    .v-dot.green { background: #27C93F; opacity: 1; }
+
+    .vault-content {
+      position: relative;
+      height: calc(100% - 54px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .vault-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* ── SCENE 1: GOOGLE SEARCH MOTION GRAPHIC ── */
+    .google-search-card {
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+    .google-logo {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      display: flex;
+      gap: 2px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .g-blue { color: #4285F4; }
+    .g-red { color: #EA4335; }
+    .g-yellow { color: #FBBC05; }
+    .g-green { color: #34A853; }
+
+    .search-bar-wrap {
+      width: 680px;
+      height: 64px;
+      border-radius: 32px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      position: relative;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-bar-wrap.active {
+      border-color: rgba(242, 209, 75, 0.6);
+      box-shadow: 0 8px 36px rgba(242, 209, 75, 0.15);
+    }
+    .search-icon { color: var(--muted); }
+    .search-typed-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      color: var(--ink-pure);
+      flex: 1;
+      display: flex;
+      align-items: center;
+      white-space: pre;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 26px;
+      background: var(--gold);
+      margin-left: 2px;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* Search Results Dropdown */
+    .search-dropdown {
+      position: absolute;
+      top: 76px; left: 0; right: 0;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+    }
+    .search-result-item {
+      padding: 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .search-result-item.highlighted {
+      background: rgba(242, 209, 75, 0.1);
+      border-left: 4px solid var(--gold);
+    }
+    .res-url { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #4285F4; }
+    .res-title { font-size: 18px; font-weight: 700; color: var(--ink-pure); }
+    .res-snippet { font-size: 13px; color: var(--muted); }
+
+        /* Animated Virtual Mouse Cursor (Screen Space) */
+    .mouse-cursor {
+      position: absolute;
+      top: 0; left: 0;
+      width: 28px; height: 28px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.85));
+      transform-origin: 4px 3px;
+    }
+    .mouse-cursor svg { width: 100%; height: 100%; }
+
+    /* ── SCENE 2: BROWSER UPLOAD PORTAL ── */
+    .browser-view {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 36px;
+      gap: 20px;
+    }
+    .browser-url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .browser-url-pill .ssl-icon { color: var(--green); }
+
+    .dropzone-box {
+      width: 760px; height: 260px;
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.015);
+      position: relative;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .dropzone-box.drag-over {
+      border-color: var(--gold);
+      background: rgba(242, 209, 75, 0.05);
+    }
+    .dropzone-box.danger-upload {
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    /* Draggable File Document */
+    .drag-doc-card {
+      width: 420px;
+      padding: 16px 22px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.06);
+      position: absolute;
+      top: 50%; right: 110px;
+      transform: translateY(-50%);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .drag-doc-card.sensitive {
+      border-color: var(--red-border);
+    }
+    .drag-icon-box {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .drag-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+    .drag-title { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; color: var(--ink-pure); truncate: true; }
+    .drag-sub { font-size: 12px; color: var(--red); font-weight: 600; }
+
+    /* Uploading Progress Bar */
+    .upload-progress-wrap {
+      width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .upload-status-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .upload-bar-track {
+      width: 100%; height: 12px;
+      background: var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    .upload-bar-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--red));
+      border-radius: 6px;
+      transition: width 0.1s linear;
+    }
+
+    /* Server Exposure Telemetry */
+    .server-exposure-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .tele-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    /* ── SCENE 3: IRONCLAD VAULT LOCK ── */
+    .lock-shield {
+      width: 160px; height: 160px;
+      border-radius: 36px;
+      background: var(--surface-elevated);
+      border: 2px solid var(--border-lit);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 80px rgba(242, 209, 75, 0.25), 0 20px 60px rgba(0,0,0,0.6);
+      margin-bottom: 20px;
+    }
+    .lock-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── SCENE 4: TRIPLE POWER FEATURES ── */
+    /* 4A: Calibrated Compressor */
+    .compress-box {
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .compress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .metric-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .metric-saved {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 24px;
+      color: var(--green);
+      font-weight: 700;
+      background: var(--green-bg);
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--green-border);
+    }
+    .slider-track {
+      width: 100%; height: 18px;
+      background: var(--border);
+      border-radius: 9px;
+      position: relative;
+    }
+    .slider-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 100%;
+      background: var(--gold);
+      border-radius: 9px;
+    }
+    .slider-thumb {
+      position: absolute;
+      top: 50%; left: 100%;
+      transform: translate(-50%, -50%);
+      width: 36px; height: 36px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    /* 4B: Universal Converter & Merger */
+    .convert-box {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .format-chip {
+      width: 170px; height: 200px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 22px;
+      transform-style: preserve-3d;
+      box-shadow: var(--card-shadow);
+      color: var(--ink);
+    }
+    .format-chip.gold-chip {
+      border-color: var(--border-lit);
+      background: rgba(242, 209, 75, 0.08);
+      color: var(--gold);
+    }
+    .format-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-lit);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    /* ── SCENE 4.0: SUITE OVERVIEW ── */
+    .suite-overview-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+      padding: 16px;
+    }
+    .suite-tool-card {
+      flex: 1;
+      max-width: 130px;
+      padding: 18px 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+    }
+    .stc-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(242, 209, 75, 0.1);
+      border: 1px solid rgba(242, 209, 75, 0.25);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .stc-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-pure);
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+    .stc-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* ── SCENE 4C: DOCUMENT MERGER ── */
+    .merge-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 680px;
+      position: relative;
+    }
+    .merge-card {
+      width: 100%;
+      padding: 13px 22px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      color: var(--ink);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .m-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(242, 209, 75, 0.12);
+      border: 1px solid rgba(242, 209, 75, 0.3);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .m-name { font-weight: 600; letter-spacing: 0.02em; }
+    .m-pages { color: var(--muted); font-size: 13px; }
+    .merged-output {
+      position: absolute;
+      inset: 0;
+      background: #18181B;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.9), 0 0 35px rgba(242, 209, 75, 0.4);
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.92);
+      z-index: 10;
+    }
+
+    /* ── SCENE 4D: RESIZE & SCALE ── */
+    .resize-box {
+      width: 520px;
+      height: 280px;
+      border: 2px dashed var(--gold);
+      border-radius: 16px;
+      position: relative;
+      background: rgba(242, 209, 75, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-shadow: 0 0 40px rgba(242, 209, 75, 0.15);
+    }
+    .resize-handle {
+      position: absolute;
+      width: 14px; height: 14px;
+      background: var(--gold);
+      border: 2px solid #FFFFFF;
+      border-radius: 4px;
+    }
+    .resize-handle.top-left { top: -7px; left: -7px; }
+    .resize-handle.top-right { top: -7px; right: -7px; }
+    .resize-handle.bottom-left { bottom: -7px; left: -7px; }
+    .resize-handle.bottom-right { bottom: -7px; right: -7px; }
+    .resize-info-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .res-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .res-tag.gold {
+      color: var(--gold);
+      border-color: rgba(242, 209, 75, 0.4);
+      background: rgba(242, 209, 75, 0.12);
+    }
+    .res-dim {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-pure);
+    }
+    .resize-grid-preview {
+      width: 100%;
+      height: 120px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .res-inner-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .res-line {
+      height: 10px;
+      background: var(--border);
+      border-radius: 5px;
+    }
+    .res-line.gold {
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(242, 209, 75, 0.4);
+    }
+
+    /* 4C: Smart Scanner */
+    .paper-sheet {
+      width: 460px; height: 390px;
+      background: var(--paper-sheet);
+      color: #151517;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transform: rotate(-4deg);
+      border: 1px solid var(--border-subtle);
+    }
+    .paper-line {
+      height: 10px; background: var(--paper-lines); border-radius: 5px; margin-bottom: 14px;
+    }
+    .paper-line.short { width: 55%; }
+    .paper-line.gold { background: var(--gold); width: 80%; }
+    .scan-beam {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 4px;
+      background: var(--gold);
+      box-shadow: 0 0 24px 6px var(--gold);
+      opacity: 0;
+    }
+    .scan-corner {
+      position: absolute;
+      width: 26px; height: 26px;
+      border: 3.5px solid var(--gold);
+      opacity: 0;
+    }
+    .corner-tl { top: -6px; left: -6px; border-right: none; border-bottom: none; }
+    .corner-tr { top: -6px; right: -6px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: -6px; left: -6px; border-right: none; border-top: none; }
+    .corner-br { bottom: -6px; right: -6px; border-left: none; border-top: none; }
+    .scan-coords {
+      position: absolute;
+      bottom: 12px; right: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #6A6860;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── SCENE 5: CLIMAX & BRAND ── */
+    .brand-climax {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .brand-logo-wrap {
+      width: 160px; height: 160px;
+      margin-bottom: 28px;
+      filter: drop-shadow(0 0 60px rgba(242, 209, 75, 0.45));
+    }
+    .brand-title {
+      font-size: 88px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+      color: var(--ink-pure);
+    }
+    .brand-tagline {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 22px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 34px;
+    }
+    .brand-pills {
+      display: flex;
+      gap: 18px;
+    }
+    .brand-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    .brand-pill.gold {
+      background: var(--gold);
+      color: var(--gold-contrast);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Video Player Timeline Controller Bar (Always Accessible) */
+    .video-player-bar {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      width: min(980px, 92vw);
+      background: rgba(21, 21, 23, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 99999;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .video-player-bar:hover {
+      border-color: rgba(242, 209, 75, 0.4);
+      background: rgba(24, 24, 28, 0.96);
+    }
+    .v-ctrl-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .v-btn {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ECEAE4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .v-btn:hover {
+      background: rgba(242, 209, 75, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: scale(1.06);
+    }
+    .v-btn:active {
+      transform: scale(0.95);
+    }
+    .v-time-display {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ECEAE4;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      min-width: 90px;
+      user-select: none;
+    }
+    .v-time-sep {
+      color: rgba(255, 255, 255, 0.35);
+      margin: 0 2px;
+    }
+    .v-progress-container {
+      position: relative;
+      flex: 1;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .v-progress-track {
+      position: relative;
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: visible;
+      transition: height 0.15s ease;
+    }
+    .v-progress-container:hover .v-progress-track {
+      height: 8px;
+    }
+    .v-progress-fill {
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #E5BA2B 0%, #F2D14B 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(242, 209, 75, 0.5);
+      pointer-events: none;
+    }
+    .v-progress-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 15px; height: 15px;
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      pointer-events: none;
+      transition: transform 0.15s ease;
+    }
+    .v-progress-container:hover .v-progress-thumb {
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+    .v-native-slider {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      margin: 0;
+      z-index: 10;
+    }
+    .v-video-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: rgba(242, 209, 75, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      background: rgba(242, 209, 75, 0.08);
+      border: 1px solid rgba(242, 209, 75, 0.25);
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .v-live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      animation: vPulse 1.6s infinite ease-in-out;
+    }
+    @keyframes vPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="stage">
+    <div id="world">
+      <!-- Procedural Background Canvas -->
+      <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+      <div class="ambient-glow" id="glow"></div>
+      <div class="grain"></div>
+
+      <!-- HUD Top Bar -->
+      <div class="hud-top">
+        <div class="hud-badge">
+          <div class="hud-brand-group">
+            <svg class="hud-logo" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="7" fill="#F2D14B" stroke="#151517" stroke-opacity="0.16" stroke-width="0.75"/>
+              <rect x="4" y="17.5" width="24" height="9.5" rx="1.5" fill="#E9E8E4" transform="rotate(-2 16 22)"/>
+              <rect x="4.5" y="18.5" width="23" height="8.5" rx="1.5" fill="#F7F5EF"/>
+              <rect x="6.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#1F1F22"/>
+              <rect x="13" y="21" width="12" height="1.5" rx="0.75" fill="#A9A79F"/>
+              <rect x="13" y="23.5" width="8" height="1.5" rx="0.75" fill="#A9A79F"/>
+              <ellipse cx="16" cy="18.5" rx="11" ry="1.5" fill="#151517" opacity="0.45"/>
+              <path d="M12 12V8.5C12 6.6 13.8 5 16 5C18.2 5 20 6.6 20 8.5V12" stroke="#1F1F22" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M9.5 12H22.5L26 18.5H6L9.5 12Z" fill="#1F1F22" stroke="#151517" stroke-width="0.75"/>
+              <path d="M14 14.5L16 16.5L18 14.5" stroke="#F2D14B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>PAPERWEIGHT · ZERO CLOUD</span>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <button type="button" class="audio-btn" id="audio-toggle" title="Toggle Audio Voice-Over">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <span id="audio-label">Sound On</span>
+          </button>
+
+          <div class="hud-badge">
+            <div class="live-dot" id="status-dot"></div>
+            <span id="act-tag">ACT 01 // GOOGLING TOOLS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Text Overhead (Narrative Synced) -->
+      
+      <!-- Kinetic Reel Captions (Voiceover Synced) -->
+      <div class="kinetic-caption-wrap" id="caption-wrap">
+        <!-- 0.3s - 2.3s -->
+        <div class="cap-group" id="cg-1a">
+          <div class="cap-top"><span class="cap-dot"></span> THINK ABOUT</div>
+          <div class="cap-hero">THE LAST TIME</div>
+        </div>
+
+        <!-- 2.4s - 4.6s -->
+        <div class="cap-group" id="cg-1b">
+          <div class="cap-top">YOU NEEDED TO</div>
+          <div class="cap-hero gold">COMPRESS A FILE</div>
+          <div class="cap-bottom">OR CONVERT A DOCUMENT.</div>
+        </div>
+
+        <!-- 4.8s - 6.5s -->
+        <div class="cap-group" id="cg-2a">
+          <div class="cap-top"><span class="cap-dot red"></span> YOU JUST...</div>
+          <div class="cap-hero">GOOGLED IT.</div>
+        </div>
+
+        <!-- 6.6s - 7.6s -->
+        <div class="cap-group" id="cg-2b">
+          <div class="cap-top">PICKED THE</div>
+          <div class="cap-hero gold">FIRST SITE.</div>
+        </div>
+
+        <!-- 7.7s - 8.7s -->
+        <div class="cap-group" id="cg-2c">
+          <div class="cap-top">AND UPLOADED</div>
+          <div class="cap-hero red">YOUR STUFF.</div>
+        </div>
+
+        <!-- 8.8s - 10.2s -->
+        <div class="cap-group" id="cg-3a">
+          <div class="cap-top"><span class="cap-dot red"></span> MAYBE IT WAS A</div>
+          <div class="cap-hero red">PAYSLIP.</div>
+        </div>
+
+        <!-- 10.3s - 11.5s -->
+        <div class="cap-group" id="cg-3b">
+          <div class="cap-top">A SENSITIVE</div>
+          <div class="cap-hero">CONTRACT.</div>
+        </div>
+
+        <!-- 11.6s - 12.9s -->
+        <div class="cap-group" id="cg-3c">
+          <div class="cap-top">OR SOMETHING</div>
+          <div class="cap-hero red">PERSONAL.</div>
+        </div>
+
+        <!-- 13.0s - 14.9s -->
+        <div class="cap-group" id="cg-4a">
+          <div class="cap-top"><span class="cap-dot red"></span> AND YOU JUST</div>
+          <div class="cap-hero gold">HANDED IT OVER</div>
+        </div>
+
+        <!-- 15.0s - 18.0s -->
+        <div class="cap-group" id="cg-4b">
+          <div class="cap-top">TO A WEBSITE YOU'D</div>
+          <div class="cap-hero red">NEVER HEARD OF</div>
+          <div class="cap-bottom">BEFORE.</div>
+        </div>
+
+        <!-- 18.2s - 20.1s -->
+        <div class="cap-group" id="cg-5a">
+          <div class="cap-top"><span class="cap-dot"></span> WHAT IF YOU</div>
+          <div class="cap-hero gold">NEVER</div>
+        </div>
+
+        <!-- 20.2s - 22.0s -->
+        <div class="cap-group" id="cg-5b">
+          <div class="cap-top">HAD TO DO THAT</div>
+          <div class="cap-hero gold">AGAIN?</div>
+        </div>
+
+        <!-- 22.2s - 23.6s: Everything you need -->
+        <div class="cap-group" id="cg-60">
+          <div class="cap-hero gold"><span class="cap-dot"></span> EVERYTHING YOU NEED</div>
+        </div>
+
+        <!-- 23.7s - 25.0s: Compress -->
+        <div class="cap-group" id="cg-6a">
+          <div class="cap-hero gold">COMPRESS.</div>
+        </div>
+
+        <!-- 25.1s - 26.5s: Convert -->
+        <div class="cap-group" id="cg-6b">
+          <div class="cap-hero gold">CONVERT.</div>
+        </div>
+
+        <!-- 26.6s - 27.5s: Merge -->
+        <div class="cap-group" id="cg-6c">
+          <div class="cap-hero gold">MERGE.</div>
+        </div>
+
+        <!-- 27.5s - 28.5s: Resize -->
+        <div class="cap-group" id="cg-6d">
+          <div class="cap-hero gold">RESIZE.</div>
+        </div>
+
+        <!-- 28.6s - 29.6s: Even scan to PDF -->
+        <div class="cap-group" id="cg-6e">
+          <div class="cap-hero gold">EVEN SCAN TO PDF.</div>
+        </div>
+
+        <!-- 29.7s - 30.6s: Happening right on your device -->
+        <div class="cap-group" id="cg-6f">
+          <div class="cap-top"><span class="cap-dot"></span> HAPPENING RIGHT</div>
+          <div class="cap-hero gold">ON YOUR DEVICE.</div>
+        </div>
+
+        <!-- 30.7s - 32.2s: Nothing uploaded... -->
+        <div class="cap-group" id="cg-6g">
+          <div class="cap-top"><span class="cap-dot"></span> NOTHING UPLOADED.</div>
+          <div class="cap-hero">NOTHING SHARED.</div>
+          <div class="cap-bottom gold">NO ACCOUNT NEEDED.</div>
+        </div>
+
+        <!-- 32.3s - 33.8s: Your files never leave your hands -->
+        <div class="cap-group" id="cg-6h">
+          <div class="cap-top"><span class="cap-dot"></span> YOUR FILES</div>
+          <div class="cap-hero gold">NEVER LEAVE YOUR HANDS.</div>
+        </div>
+      </div>
+
+      <!-- 3D Central Hero Stage -->
+      <div class="hero-stage" id="hero-stage">
+        <div class="doc-vault" id="vault">
+          <div class="vault-header">
+            <div class="vault-dots">
+              <span class="v-dot red"></span>
+              <span class="v-dot yellow"></span>
+              <span class="v-dot green"></span>
+            </div>
+            <span id="v-title">GOOGLE_SEARCH // "free pdf compressor"</span>
+            <span style="color: var(--muted);" id="v-status">WEB WORKFLOW</span>
+          </div>
+
+          
+          <div class="vault-content">
+            <!-- SCENE 1: THE DILEMMA (0.3s - 4.8s) -->
+            <div class="vault-layer" id="layer-dilemma">
+              <div class="dilemma-stage">
+                <div class="dilemma-card warning" id="card-dilemma-1">
+                  <div class="dilemma-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  </div>
+                  <div class="dilemma-meta">
+                    <span class="dilemma-title">ANNUAL_AUDIT_REPORT_2026.PDF</span>
+                    <div class="dilemma-tags">
+                      <span class="d-tag red">148.4 MB · FILE TOO LARGE</span>
+                      <span class="d-tag muted">FAILED TO SEND VIA EMAIL</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dilemma-card" id="card-dilemma-2">
+                  <div class="dilemma-icon amber">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                  </div>
+                  <div class="dilemma-meta">
+                    <span class="dilemma-title">CONTRACT_CLIENT_SIGNED.DOCX</span>
+                    <div class="dilemma-tags">
+                      <span class="d-tag amber">CONVERSION TO .PDF REQUIRED</span>
+                      <span class="d-tag muted">PORTAL REJECTS .DOCX</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 1: GOOGLE SEARCH COMPONENT (0.3s - 7.5s) -->
+            <div class="vault-layer" id="layer-google">
+              <div class="google-search-card">
+                <div class="google-logo">
+                  <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+                </div>
+
+                <div class="search-bar-wrap" id="google-search-bar">
+                  <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <div class="search-typed-text">
+                    <span id="search-input-text"></span>
+                    <span class="typing-cursor" id="search-cursor"></span>
+                  </div>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+
+                  <!-- Dropdown Search Result -->
+                  <div class="search-dropdown" id="search-results-menu">
+                    <div class="search-result-item highlighted" id="search-first-hit">
+                      <span class="res-url">https://www.xyzcompressor.com › pdf-compress</span>
+                      <span class="res-title">XYZ Compressor: Free Online PDF Tool — Compress Now</span>
+                      <span class="res-snippet">Compress your PDF online for free. Just upload your files to our server and download compressed version...</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 2: BROWSER UPLOAD PORTAL (7.5s - 18.5s) -->
+            <div class="vault-layer" id="layer-browser">
+              <div class="browser-view">
+                <div class="browser-url-pill">
+                  <svg class="ssl-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  <span>https://www.xyzcompressor.com/upload</span>
+                </div>
+
+                <div class="dropzone-box" id="web-dropzone">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.8" id="drop-cloud-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <span style="font-size: 20px; font-weight: 700; color: var(--ink-pure);" id="drop-text-main">Drop your files here to upload</span>
+                  <span style="font-size: 13px; color: var(--muted);" id="drop-text-sub">Uploads processed on our third-party cloud server</span>
+
+                  <!-- Uploading Progress Bar -->
+                  <div class="upload-progress-wrap" id="upload-progress-box">
+                    <div class="upload-status-row">
+                      <span id="upload-filename">PAYSLIP_CONFIDENTIAL_OCT.PDF (3.2 MB)</span>
+                      <span id="upload-percentage">0%</span>
+                    </div>
+                    <div class="upload-bar-track">
+                      <div class="upload-bar-fill" id="upload-bar-fill"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Exposure Warning Telemetry -->
+                <div class="server-exposure-row" id="server-telemetry">
+                  <div class="tele-pill">REMOTE IP: 198.51.100.24</div>
+                  <div class="tele-pill">UNENCRYPTED DISK CACHE</div>
+                  <div class="tele-pill">DATA RETENTION: UNVERIFIED</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 3: IRONCLAD VAULT LOCK (18.5s - 23.0s) -->
+            <div class="vault-layer" id="layer-shield">
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div class="lock-shield" id="lock-shield-elem">
+                  <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    <circle cx="12" cy="16" r="1.5" fill="var(--gold)"></circle>
+                  </svg>
+                </div>
+                <div class="lock-text">100% PRIVATE ON-DEVICE</div>
+                <div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--muted); margin-top: 8px;">ZERO TELEMETRY · AIRPLANE MODE COMPLIANT</div>
+              </div>
+            </div>
+
+            <!-- SCENE 4.0: SUITE OVERVIEW (22.2s - 23.6s) -->
+            <div class="vault-layer" id="layer-overview">
+              <div class="suite-overview-grid">
+                <div class="suite-tool-card" id="stc-compress">
+                  <div class="stc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h6m-6-4h6m4 0h6m-6 4h6M12 3v18"></path></svg>
+                  </div>
+                  <span class="stc-name">COMPRESS</span>
+                  <span class="stc-sub">Lossless SIMD</span>
+                </div>
+                <div class="suite-tool-card" id="stc-convert">
+                  <div class="stc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  </div>
+                  <span class="stc-name">CONVERT</span>
+                  <span class="stc-sub">PDF & Images</span>
+                </div>
+                <div class="suite-tool-card" id="stc-merge">
+                  <div class="stc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  </div>
+                  <span class="stc-name">MERGE</span>
+                  <span class="stc-sub">Multi-File</span>
+                </div>
+                <div class="suite-tool-card" id="stc-resize">
+                  <div class="stc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18M3 9h18"></path></svg>
+                  </div>
+                  <span class="stc-name">RESIZE</span>
+                  <span class="stc-sub">Auto Rescale</span>
+                </div>
+                <div class="suite-tool-card" id="stc-scan">
+                  <div class="stc-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  </div>
+                  <span class="stc-name">SCAN</span>
+                  <span class="stc-sub">Camera Feed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 4A: CALIBRATED COMPRESSOR (23.0s - 26.5s) -->
+            <div class="vault-layer" id="layer-compressor">
+              <div class="compress-box">
+                <div class="compress-row">
+                  <div>
+                    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); margin-bottom: 4px;">LOCAL DENSITY</div>
+                    <div class="metric-badge" id="compress-pct">40% BALANCED</div>
+                  </div>
+                  <div>
+                    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); margin-bottom: 4px;">SAVINGS</div>
+                    <div class="metric-saved" id="compress-saved">-93% REDUCED</div>
+                  </div>
+                  <div style="text-align: right;">
+                    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); margin-bottom: 4px;">FINAL SIZE</div>
+                    <div class="metric-badge" style="color: var(--gold);" id="compress-size">898 KB</div>
+                  </div>
+                </div>
+
+                <div class="slider-track">
+                  <div class="slider-fill" id="slider-fill"></div>
+                  <div class="slider-thumb" id="slider-thumb"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 4B: UNIVERSAL CONVERTER & MERGER (26.5s - 30.0s) -->
+            <div class="vault-layer" id="layer-converter">
+              <div class="convert-box">
+                <div class="format-chip" id="chip-pdf">
+                  <div class="format-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  </div>
+                  <span>PDF</span>
+                </div>
+                <div class="format-chip gold-chip" id="chip-arrow" style="width: 84px; height: 84px; border-radius: 50%;">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </div>
+                <div class="format-chip" id="chip-img">
+                  <div class="format-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  </div>
+                  <span>IMAGES</span>
+                </div>
+                <div class="format-chip" id="chip-merge">
+                  <div class="format-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  </div>
+                  <span>MERGE</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 4C: DOCUMENT MERGER (26.6s - 27.5s) -->
+            <div class="vault-layer" id="layer-merger">
+              <div class="merge-stage">
+                <div class="merge-card" id="m-card-1">
+                  <span class="m-badge">PART 01</span>
+                  <span class="m-name">PROJECT_SPEC.PDF</span>
+                  <span class="m-pages">14 pgs</span>
+                </div>
+                <div class="merge-card" id="m-card-2">
+                  <span class="m-badge">PART 02</span>
+                  <span class="m-name">FINANCIAL_APPENDIX.PDF</span>
+                  <span class="m-pages">8 pgs</span>
+                </div>
+                <div class="merge-card" id="m-card-3">
+                  <span class="m-badge">PART 03</span>
+                  <span class="m-name">SIGNATURE_PAGE.PDF</span>
+                  <span class="m-pages">2 pgs</span>
+                </div>
+                <div class="merged-output" id="merged-output">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span>COMBINED_PORTFOLIO.PDF · 24 PAGES UNIFIED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 4D: RESIZE & SCALE (27.5s - 28.5s) -->
+            <div class="vault-layer" id="layer-resizer">
+              <div class="resize-box" id="resize-box">
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+                <div class="resize-info-row">
+                  <span class="res-tag">AUTO DPI RESCALE</span>
+                  <span class="res-dim" id="res-dims">2480 × 3508 px</span>
+                  <span class="res-tag gold">A4 ➔ COMPACT</span>
+                </div>
+                <div class="resize-grid-preview">
+                  <div class="res-inner-card">
+                    <div class="res-line gold" style="width: 50%;"></div>
+                    <div class="res-line" style="width: 80%;"></div>
+                    <div class="res-line" style="width: 65%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCENE 4C: SMART SCANNER (30.0s - 33.5s) -->
+            <div class="vault-layer" id="layer-scanner">
+              <div class="paper-sheet" id="paper-sheet">
+                <div class="scan-corner corner-tl"></div>
+                <div class="scan-corner corner-tr"></div>
+                <div class="scan-corner corner-bl"></div>
+                <div class="scan-corner corner-br"></div>
+                <div class="scan-beam" id="scan-beam"></div>
+
+                <div class="paper-line gold" style="height: 18px; margin-bottom: 24px;"></div>
+                <div class="paper-line"></div>
+                <div class="paper-line"></div>
+                <div class="paper-line short"></div>
+                <div class="paper-line" style="margin-top: 32px;"></div>
+                <div class="paper-line short"></div>
+
+                <div class="scan-coords">[HARDWARE_ACCELERATED] [PERSPECTIVE_WARP]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <!-- Scene 3: Three Sensitive Document Cards Stack -->
+        <div class="drag-doc-stack" id="drag-doc-stack">
+          <!-- Payslip -->
+          <div class="doc-stack-item sensitive" id="doc-payslip">
+            <div class="drag-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <div class="drag-info">
+              <span class="drag-title">PAYSLIP_OCTOBER_CONFIDENTIAL.PDF</span>
+              <span class="drag-sub">CONFIDENTIAL · NET PAY & BANK DETAILS</span>
+            </div>
+          </div>
+
+          <!-- Contract -->
+          <div class="doc-stack-item sensitive" id="doc-contract">
+            <div class="drag-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </div>
+            <div class="drag-info">
+              <span class="drag-title">EMPLOYMENT_AGREEMENT_NDA.PDF</span>
+              <span class="drag-sub">LEGAL BINDING · STRICT NON-DISCLOSURE</span>
+            </div>
+          </div>
+
+          <!-- Personal Tax ID -->
+          <div class="doc-stack-item sensitive" id="doc-personal">
+            <div class="drag-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="15" y1="8" x2="17" y2="8"></line><line x1="15" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+            </div>
+            <div class="drag-info">
+              <span class="drag-title">TAX_RETURN_PASSPORT_ID.PDF</span>
+              <span class="drag-sub">GOVERNMENT ID · SENSITIVE BIOMETRICS</span>
+            </div>
+          </div>
+        </div>
+      </div><!-- .hero-stage -->
+
+      <!-- SCENE 7: CLIMAX & BRAND -->
+      <div class="brand-climax" id="brand-climax">
+        <div class="brand-logo-wrap" id="brand-logo-anim">
+          <svg viewBox="0 0 32 32" width="160" height="160" role="img" aria-label="Official Paperweight Logo">
+            <defs>
+              <linearGradient id="opt1BodyLgEng" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#27272B"/>
+                <stop offset="1" stop-color="#151517"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="7" fill="#F2D14B" stroke="#151517" stroke-opacity="0.16" stroke-width="0.75"/>
+            <rect x="4" y="17.5" width="24" height="9.5" rx="1.5" fill="#E9E8E4" transform="rotate(-2 16 22)"/>
+            <rect x="4.5" y="18.5" width="23" height="8.5" rx="1.5" fill="#F7F5EF"/>
+            <rect x="6.5" y="20.5" width="4.5" height="4.5" rx="1" fill="#1F1F22"/>
+            <rect x="13" y="21" width="12" height="1.5" rx="0.75" fill="#A9A79F"/>
+            <rect x="13" y="23.5" width="8" height="1.5" rx="0.75" fill="#A9A79F"/>
+            <ellipse cx="16" cy="18.5" rx="11" ry="1.5" fill="#151517" opacity="0.45"/>
+            <path d="M12 12V8.5C12 6.6 13.8 5 16 5C18.2 5 20 6.6 20 8.5V12" stroke="#1F1F22" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M13.5 8C14.2 6.8 15.1 6.2 16 6.2C16.9 6.2 17.8 6.8 18.5 8" stroke="#6B6964" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M9.5 12H22.5L26 18.5H6L9.5 12Z" fill="url(#opt1BodyLgEng)" stroke="#151517" stroke-width="0.75" stroke-linejoin="round"/>
+            <line x1="10" y1="12.5" x2="22" y2="12.5" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M14 14.5L16 16.5L18 14.5" fill="none" stroke="#F2D14B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="16" y1="13.5" x2="16" y2="15" stroke="#F2D14B" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="brand-title">Paperweight</h2>
+        <p class="brand-tagline">Heavyweight Document Power · Zero Cloud Telemetry</p>
+        <div class="brand-pills">
+          <span class="brand-pill gold">Android APK</span>
+          <span class="brand-pill gold">Windows 10/11 x64</span>
+          <span class="brand-pill">100% Client-Side Web</span>
+        </div>
+      </div>
+    </div>
+    <!-- Virtual Animated Mouse Cursor (Screen Space 1920x1080) -->
+    <div class="mouse-cursor" id="virtual-mouse">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <path d="M4 3L11 21L14.5 13.5L22 10L4 3Z" fill="#FFFFFF" stroke="#151517" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="vo" preload="auto">
+    <source src="promo-eng.mp3" type="audio/mpeg">
+    <source src="motion promo audio/promo-eng.mp3" type="audio/mpeg">
+  </audio>
+
+  
+  <!-- Video Player Timeline Controller Bar (Always Accessible) -->
+  <div class="video-player-bar" id="video-bar">
+    <div class="v-ctrl-row">
+      <!-- Play/Pause Button -->
+      <button type="button" class="v-btn" id="v-btn-play" title="Play / Pause (Space)">
+        <svg id="v-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        <svg id="v-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+      </button>
+
+      <!-- Restart Button -->
+      <button type="button" class="v-btn" id="v-btn-restart" title="Restart from 0:00">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 4v6h6"></path><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      </button>
+
+      <!-- Time Readout -->
+      <div class="v-time-display">
+        <span id="v-time-curr">0:00</span><span class="v-time-sep">/</span><span id="v-time-total">0:37</span>
+      </div>
+
+      <!-- Scrubber Slider Track -->
+      <div class="v-progress-container" id="v-progress-wrap">
+        <div class="v-progress-track">
+          <div class="v-progress-fill" id="v-prog-fill"></div>
+          <div class="v-progress-thumb" id="v-prog-thumb"></div>
+        </div>
+        <input type="range" class="v-native-slider" id="v-scrub-input" min="0" max="1000" value="0" step="1">
+      </div>
+
+      <!-- Sound Mute Toggle -->
+      <button type="button" class="v-btn" id="v-btn-sound" title="Toggle Sound">
+        <svg id="v-icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+        <svg id="v-icon-sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+      </button>
+
+      <!-- Video Badge -->
+      <div class="v-video-tag">
+        <span class="v-live-dot"></span> PROMO VIDEO
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const DURATION = 37.66;
+    const Q = new URLSearchParams(location.search);
+    const $ = s => document.querySelector(s);
+
+    const vo = $('#vo');
+    const audioToggle = $('#audio-toggle');
+    const audioLabel = $('#audio-label');
+
+    // Canvas Background
+    const canvas = $('#bg-canvas');
+    const ctx = canvas.getContext('2d');
+
+    const NUM_NODES = 42;
+    const nodes = [];
+    for (let i = 0; i < NUM_NODES; i++) {
+      nodes.push({
+        baseX: (Math.sin(i * 12.3) * 0.5 + 0.5) * 1920,
+        baseY: (Math.cos(i * 17.7) * 0.5 + 0.5) * 1080,
+        speedX: (Math.sin(i * 5.1) * 20 + 10),
+        speedY: (Math.cos(i * 7.3) * 20 + 10),
+        phase: i * 0.8,
+        radius: (i % 3 === 0 ? 3.5 : 2.0)
+      });
+    }
+
+    function renderBg(t) {
+      ctx.clearRect(0, 0, 1920, 1080);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.028)';
+      ctx.lineWidth = 1;
+
+      const gridSize = 64;
+      const offsetX = (t * 8) % gridSize;
+      const offsetY = (t * 4) % gridSize;
+
+      for (let x = -gridSize + offsetX; x <= 1920 + gridSize; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 1080);
+        ctx.stroke();
+      }
+      for (let y = -gridSize + offsetY; y <= 1080 + gridSize; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1920, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(242, 209, 75, 0.22)';
+      for (let x = 128 + offsetX; x < 1920; x += 256) {
+        for (let y = 128 + offsetY; y < 1080; y += 256) {
+          ctx.fillRect(x - 4, y - 0.5, 8, 1);
+          ctx.fillRect(x - 0.5, y - 4, 1, 8);
+        }
+      }
+
+      const currentNodes = nodes.map(n => {
+        const x = (n.baseX + Math.sin(t * 0.4 + n.phase) * n.speedX) % 1920;
+        const y = (n.baseY + Math.cos(t * 0.35 + n.phase) * n.speedY) % 1080;
+        return { x: x < 0 ? x + 1920 : x, y: y < 0 ? y + 1080 : y, r: n.radius };
+      });
+
+      ctx.lineWidth = 0.8;
+      for (let i = 0; i < currentNodes.length; i++) {
+        for (let j = i + 1; j < currentNodes.length; j++) {
+          const dx = currentNodes[i].x - currentNodes[j].x;
+          const dy = currentNodes[i].y - currentNodes[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 180) {
+            const alpha = (1 - dist / 180) * 0.08;
+            ctx.strokeStyle = `rgba(242, 209, 75, ${alpha})`;
+            ctx.beginPath();
+            ctx.moveTo(currentNodes[i].x, currentNodes[i].y);
+            ctx.lineTo(currentNodes[j].x, currentNodes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (const pt of currentNodes) {
+        ctx.fillStyle = 'rgba(242, 209, 75, 0.4)';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const radarAngle = (t * 0.8) % (Math.PI * 2);
+      const cx = 960, cy = 0;
+      const grad = ctx.createRadialGradient(cx, cy, 50, cx, cy, 650);
+      grad.addColorStop(0, 'rgba(242, 209, 75, 0.04)');
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, 650, radarAngle - 0.4, radarAngle);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    const stage = $('#stage');
+    const fit = () => {
+      const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+      stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+    };
+    window.addEventListener('resize', fit);
+    fit();
+
+    // GSAP Timeline
+    
+    // ==========================================
+    // DETERMINISTIC GSAP TIMELINE ENGINE (BANG MOTION V3.0)
+    // Synchronized to Jon's English Voiceover (37.66s)
+    // Dynamic Reel Captions (● Setup -> HERO PUNCH -> Resolving line)
+    // ==========================================
+    const tl = gsap.timeline({ paused: true });
+
+    const world = $('#world');
+    const heroStage = $('#hero-stage');
+    const glow = $('#glow');
+    const vault = $('#vault');
+    const mouse = $('#virtual-mouse');
+    const searchBar = $('#google-search-bar');
+    const searchInput = $('#search-input-text');
+    const searchDropdown = $('#search-results-menu');
+    const dropzone = $('#web-dropzone');
+    const uploadBarFill = $('#upload-bar-fill');
+    const uploadPct = $('#upload-percentage');
+
+    // 1. Initial State Resets
+    tl.set(world, { z: 0, rotateX: 0, rotateY: 0, transformOrigin: 'center center' });
+    tl.set(heroStage, { autoAlpha: 0, y: 140, rotateX: 12, rotateY: -4, z: -60 });
+    
+    // Reel Captions Reset
+    tl.set('.cap-group', { autoAlpha: 0, y: 22, scale: 0.90 });
+    tl.set('.cap-top', { autoAlpha: 0, y: -10 });
+    tl.set('.cap-hero', { autoAlpha: 0, scale: 0.82 });
+    tl.set('.cap-bottom', { autoAlpha: 0, y: 10 });
+
+    // 3D Layers Reset
+    tl.set('#layer-dilemma', { autoAlpha: 0 });
+    tl.set('#layer-google', { autoAlpha: 0 });
+    tl.set('#layer-browser', { autoAlpha: 0 });
+    tl.set('#layer-shield', { autoAlpha: 0 });
+    tl.set('#layer-compressor', { autoAlpha: 0 });
+    tl.set('#layer-converter', { autoAlpha: 0 });
+    tl.set('#layer-merger', { autoAlpha: 0 });
+    tl.set('#layer-resizer', { autoAlpha: 0 });
+    tl.set('#layer-scanner', { autoAlpha: 0 });
+    tl.set('#brand-climax', { autoAlpha: 0 });
+
+    tl.set(mouse, { x: 964, y: 920, autoAlpha: 0, scale: 1 });
+    tl.set('#drag-doc-stack', { x: 0, y: 0, scale: 1, autoAlpha: 1 });
+    tl.set('#doc-payslip', { autoAlpha: 0, x: 0, y: -25, rotate: -2, scale: 0.85 });
+    tl.set('#doc-contract', { autoAlpha: 0, x: 0, y: -25, rotate: 2.5, scale: 0.85 });
+    tl.set('#doc-personal', { autoAlpha: 0, x: 0, y: -25, rotate: -0.5, scale: 0.85 });
+    tl.set(searchInput, { textContent: '' });
+
+    // Helper: Kinetic Reel Caption Animator (Voiceover-Synced Live Appearance)
+    function enterCaption(id, t1, t2 = null, t3 = null) {
+      tl.set(id, { autoAlpha: 1, y: 0, scale: 1 }, t1);
+
+      const hasTop = document.querySelector(`${id} .cap-top`);
+      const hasHero = document.querySelector(`${id} .cap-hero`);
+      const hasBottom = document.querySelector(`${id} .cap-bottom`);
+
+      if (hasTop) {
+        tl.fromTo(`${id} .cap-top`,
+          { autoAlpha: 0, y: 14, scale: 0.92 },
+          { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.32, ease: 'back.out(2)' },
+          t1
+        );
+      } else if (hasHero && t2 === null) {
+        tl.fromTo(`${id} .cap-hero`,
+          { autoAlpha: 0, y: 14, scale: 0.92 },
+          { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.32, ease: 'back.out(2)' },
+          t1
+        );
+      }
+
+      if (t2 !== null && hasHero) {
+        tl.fromTo(`${id} .cap-hero`,
+          { autoAlpha: 0, y: 14, scale: 0.92 },
+          { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.32, ease: 'back.out(2)' },
+          t2
+        );
+      }
+
+      if (t3 !== null && hasBottom) {
+        tl.fromTo(`${id} .cap-bottom`,
+          { autoAlpha: 0, y: 14, scale: 0.92 },
+          { autoAlpha: 1, y: 0, scale: 1.0, duration: 0.32, ease: 'back.out(2)' },
+          t3
+        );
+      }
+    }
+    function exitCaption(id, tOut) {
+      tl.to(id, { autoAlpha: 0, y: -16, scale: 0.95, duration: 0.22, ease: 'power2.in' }, tOut);
+    }
+
+    // ==========================================
+    // SCENE 1: THE DILEMMA (0.0s - 4.8s)
+    // VO: "Think about the last time you needed to compress a file or convert a document."
+    // ==========================================
+    enterCaption('#cg-1a', 0.3, 0.9);
+    exitCaption('#cg-1a', 2.3);
+
+    enterCaption('#cg-1b', 2.4, 2.9, 3.6);
+    exitCaption('#cg-1b', 4.6);
+
+    tl.set('#act-tag', { textContent: 'ACT 01 // STUCK FILES · FRICTION' }, 0.3);
+    tl.set('#v-title', { textContent: 'DESKTOP_WORKSPACE // UNRESOLVED TASKS' }, 0.3);
+    tl.set('#v-status', { textContent: 'LOCAL STORAGE' }, 0.3);
+
+    // Hero stage lands with 3D tilt
+    tl.to(heroStage, { autoAlpha: 1, y: 0, rotateX: 6, rotateY: -3, z: 0, duration: 1.2, ease: 'power3.out' }, 0.4);
+    tl.to('#layer-dilemma', { autoAlpha: 1, duration: 0.6 }, 0.5);
+
+    tl.fromTo('#card-dilemma-1', 
+      { x: -60, autoAlpha: 0 }, 
+      { x: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out' }, 
+      0.7
+    );
+    tl.fromTo('#card-dilemma-2', 
+      { x: 60, autoAlpha: 0 }, 
+      { x: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out' }, 
+      2.6
+    );
+
+    // ==========================================
+    // SCENE 2: "YOU JUST GOOGLED IT..." (4.8s - 8.8s)
+    // VO: "You just Googled it, picked the first site, uploaded your stuff."
+    // ==========================================
+    enterCaption('#cg-2a', 4.8, 5.4);
+    exitCaption('#cg-2a', 6.5);
+
+    enterCaption('#cg-2b', 6.6, 7.0);
+    exitCaption('#cg-2b', 7.6);
+
+    enterCaption('#cg-2c', 7.7, 8.1);
+    exitCaption('#cg-2c', 8.7);
+
+    tl.set('#act-tag', { textContent: 'ACT 02 // "YOU JUST GOOGLED IT"' }, 4.8);
+    tl.set('#v-title', { textContent: 'GOOGLE_SEARCH // "free pdf compressor"' }, 4.8);
+    tl.set('#v-status', { textContent: 'WEB WORKFLOW' }, 4.8);
+
+    // Smooth transition from Dilemma to Google Search
+    tl.to('#layer-dilemma', { autoAlpha: 0, y: 50, duration: 0.4, ease: 'power2.in' }, 4.6);
+    tl.fromTo('#layer-google', 
+      { autoAlpha: 0, y: 40 },
+      { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 
+      4.8
+    );
+
+    // Mouse cursor moves to search bar center in screen space
+    tl.to(mouse, { autoAlpha: 1, x: 964, y: 713, duration: 0.6, ease: 'power2.out' }, 4.8);
+    tl.to(searchBar, { className: 'search-bar-wrap active', duration: 0.1 }, 5.4);
+
+    // Autocomplete dropdown pops down as VO says "picked the first site"
+    tl.to(searchDropdown, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'back.out(1.5)' }, 6.8);
+
+    // Mouse moves down to first hit and clicks
+    tl.to(mouse, { x: 964, y: 795, duration: 0.35, ease: 'power2.inOut' }, 7.0);
+    tl.to(mouse, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 7.35);
+    tl.to('#search-first-hit', { scale: 0.97, duration: 0.1, yoyo: true, repeat: 1 }, 7.35);
+
+    // ==========================================
+    // SCENE 3: SENSITIVE PERSONAL FILES PILE UP (8.8s - 13.0s)
+    // VO: "Maybe it was a payslip. A contract. Something personal."
+    // Cursor clicks: one document piles up, then another, till three of them right below dropbox!
+    // ==========================================
+    enterCaption('#cg-3a', 8.8, 9.3);
+    exitCaption('#cg-3a', 10.2);
+
+    enterCaption('#cg-3b', 10.3, 10.7);
+    exitCaption('#cg-3b', 11.5);
+
+    enterCaption('#cg-3c', 11.6, 12.0);
+    exitCaption('#cg-3c', 12.9);
+
+    tl.set('#act-tag', { textContent: 'ACT 03 // SENSITIVE DATA DETECTED' }, 8.8);
+    tl.set('#v-title', { textContent: 'XYZCOMPRESSOR.COM // UPLOAD PORTAL' }, 8.8);
+    tl.set('#v-status', { textContent: 'REMOTE HOST' }, 8.8);
+
+    // Google dissolves into Web Browser dropzone
+    tl.to('#layer-google', { autoAlpha: 0, duration: 0.3 }, 8.5);
+    tl.to('#layer-browser', { autoAlpha: 1, duration: 0.5 }, 8.7);
+
+    // Mouse glides smoothly to staging zone right below dropbox
+    tl.to(mouse, { x: 960, y: 805, duration: 0.6, ease: 'power2.out' }, 8.1);
+
+    // 1st Document Click & Pile: "Maybe it was a payslip." (8.8s)
+    tl.to(mouse, { scale: 0.78, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 8.8);
+    tl.to('#doc-payslip', { autoAlpha: 1, y: 0, rotate: -2, scale: 1, duration: 0.35, ease: 'back.out(1.8)' }, 8.85);
+
+    // 2nd Document Click & Pile: "A contract." (10.2s)
+    tl.to(mouse, { scale: 0.78, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 10.2);
+    tl.to('#doc-contract', { autoAlpha: 1, y: 4, rotate: 2.5, scale: 1, duration: 0.35, ease: 'back.out(1.8)' }, 10.25);
+
+    // 3rd Document Click & Pile: "Something personal." (11.6s)
+    tl.to(mouse, { scale: 0.78, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 11.6);
+    tl.to('#doc-personal', { autoAlpha: 1, y: 8, rotate: -0.5, scale: 1, duration: 0.35, ease: 'back.out(1.8)' }, 11.65);
+
+    // Mouse prepares to drag the pile
+    tl.to(mouse, { x: 960, y: 790, duration: 0.25, ease: 'power2.out' }, 12.6);
+    tl.to(mouse, { scale: 0.88, duration: 0.1 }, 12.85);
+    tl.to(['#doc-payslip', '#doc-contract', '#doc-personal'], { rotate: 0, scale: 0.98, duration: 0.2 }, 12.85);
+
+    // ==========================================
+    // SCENE 4: HANDED OVER TO UNKNOWN SERVER (13.0s - 18.2s)
+    // VO: "and you just handed it over to a website you'd never even heard of before."
+    // Cursor stays right on the pile, dragging it straight up into dead center of the dropbox!
+    // ==========================================
+    enterCaption('#cg-4a', 13.0, 13.6);
+    exitCaption('#cg-4a', 14.9);
+
+    enterCaption('#cg-4b', 15.0, 15.6, 16.5);
+    exitCaption('#cg-4b', 18.0);
+
+    // Cursor and pile drag straight up together in lockstep
+    tl.to('#drag-doc-stack', { y: -202, duration: 1.3, ease: 'power2.inOut' }, 13.0);
+    tl.to(mouse, { y: 588, duration: 1.3, ease: 'power2.inOut' }, 13.0);
+
+    // Dropzone reacts as files enter
+    tl.to(dropzone, { className: 'dropzone-box drag-over', duration: 0.3 }, 13.7);
+
+    // Files drop into dropzone with suction vortex right in the center
+    tl.to('#drag-doc-stack', { scale: 0.2, autoAlpha: 0, duration: 0.35, ease: 'power2.in' }, 14.3);
+    tl.to(mouse, { autoAlpha: 0, scale: 1, duration: 0.25 }, 14.35);
+    tl.to(dropzone, { className: 'dropzone-box danger-upload', duration: 0.3 }, 14.5);
+
+    // Upload progress bar fills to 100%
+    tl.to('#drop-cloud-icon', { autoAlpha: 0, duration: 0.2 }, 14.6);
+    tl.to('#drop-text-main', { textContent: 'UPLOADING TO THIRD-PARTY CLOUD...', style: 'color: var(--red)', duration: 0.2 }, 14.6);
+    tl.to('#drop-text-sub', { textContent: 'Destination: unverified storage cache', duration: 0.2 }, 14.6);
+    tl.to('#upload-progress-box', { autoAlpha: 1, duration: 0.3 }, 14.7);
+
+    tl.to(uploadBarFill, { width: '100%', duration: 2.2, ease: 'power1.inOut' }, 14.8);
+    const upObj = { val: 0 };
+    tl.to(upObj, {
+      val: 100,
+      duration: 2.2,
+      ease: 'power1.inOut',
+      onUpdate: () => { uploadPct.textContent = Math.floor(upObj.val) + '%'; }
+    }, 14.8);
+
+    // Red offshore server telemetry flaring
+    tl.to('#server-telemetry', { autoAlpha: 1, y: 0, duration: 0.5 }, 15.4);
+    tl.set('#status-dot', { className: 'live-dot warn' }, 15.4);
+    tl.set('#act-tag', { textContent: 'EXPOSURE: UNVERIFIED STORAGE' }, 15.4);
+    tl.set(vault, { className: 'doc-vault warn-mode' }, 15.4);
+    tl.to(glow, { opacity: 0.9, duration: 0.4, yoyo: true, repeat: 2 }, 16.5);
+
+    // ==========================================
+    // SCENE 5: THE PIVOT — HARDWARE VAULT LOCKS (18.2s - 23.0s)
+    // VO: "What if you never had to do that again?"
+    // ==========================================
+    enterCaption('#cg-5a', 18.2, 18.8);
+    exitCaption('#cg-5a', 20.1);
+
+    enterCaption('#cg-5b', 20.2, 20.8);
+    exitCaption('#cg-5b', 22.0);
+
+    // Dread vanishes
+    tl.to('#layer-browser', { autoAlpha: 0, duration: 0.3 }, 18.3);
+    tl.to('#layer-shield', { autoAlpha: 1, duration: 0.5 }, 18.5);
+
+    tl.set('#status-dot', { className: 'live-dot' }, 18.5);
+    tl.set('#act-tag', { textContent: '100% PRIVATE HARDWARE VAULT' }, 18.5);
+    tl.set(vault, { className: 'doc-vault' }, 18.5);
+    tl.set('#v-title', { textContent: 'AIRPLANE_MODE_READY · ZERO NETWORK' }, 18.5);
+    tl.set('#v-status', { textContent: '100% ON-DEVICE', style: 'color: var(--gold)' }, 18.5);
+
+    // Heavy vault slam & Golden Lock Shield burst
+    tl.fromTo('#lock-shield-elem',
+      { scale: 0.2, rotate: -25, autoAlpha: 0 },
+      { scale: 1, rotate: 0, autoAlpha: 1, duration: 0.9, ease: 'back.out(2)' },
+      18.7
+    );
+    tl.to(heroStage, { rotateX: 0, rotateY: 0, scale: 1.05, duration: 1.0, ease: 'power3.out' }, 18.6);
+
+    // ==========================================
+    // SCENE 6: UNIFIED LOCAL FEATURE SUITE (22.2s - 34.0s)
+    // VO: "Everything you need — compress, convert, merge, resize, even scan to PDF — happening right on your device..."
+    // Precision synced with ElevenLabs audio bursts
+    // ==========================================
+
+    // 6.0: "Everything you need" (22.2s - 23.6s)
+    enterCaption('#cg-60', 22.2);
+    exitCaption('#cg-60', 23.6);
+
+    // 6A: "compress" (23.7s - 25.0s)
+    enterCaption('#cg-6a', 23.7);
+    exitCaption('#cg-6a', 25.0);
+
+    // 6B: "convert" (25.1s - 26.5s)
+    enterCaption('#cg-6b', 25.1);
+    exitCaption('#cg-6b', 26.5);
+
+    // 6C: "merge" (26.6s - 27.5s)
+    enterCaption('#cg-6c', 26.6);
+    exitCaption('#cg-6c', 27.5);
+
+    // 6D: "resize" (27.5s - 28.5s)
+    enterCaption('#cg-6d', 27.5);
+    exitCaption('#cg-6d', 28.5);
+
+    // 6E: "even scan to PDF" (28.6s - 29.6s)
+    enterCaption('#cg-6e', 28.6);
+    exitCaption('#cg-6e', 29.6);
+
+    // 6F: "happening right on your device" (29.7s - 30.6s)
+    enterCaption('#cg-6f', 29.7, 30.1);
+    exitCaption('#cg-6f', 30.6);
+
+    // 6G: "Nothing uploaded. Nothing shared. No account needed." (30.7s - 32.2s)
+    enterCaption('#cg-6g', 30.7, 31.2, 31.7);
+    exitCaption('#cg-6g', 32.2);
+
+    // 6H: "Your files never leave your hands" (32.3s - 33.8s)
+    enterCaption('#cg-6h', 32.3, 32.7);
+    exitCaption('#cg-6h', 33.8);
+
+    // ── 6.0 VISUAL: EVERYTHING YOU NEED (22.0s - 23.6s) ──
+    tl.to('#layer-shield', { autoAlpha: 0, duration: 0.3 }, 22.0);
+    tl.to('#layer-overview', { autoAlpha: 1, duration: 0.3 }, 22.2);
+    tl.set('#act-tag', { textContent: '100% PRIVATE LOCAL TOOLSUITE' }, 22.2);
+    tl.set('#v-title', { textContent: 'ALL-IN-ONE OFFLINE ENGINE · ZERO NETWORK' }, 22.2);
+    tl.set('#v-status', { textContent: 'HARDWARE READY', style: 'color: var(--gold)' }, 22.2);
+    tl.to(heroStage, { rotateX: 0, rotateY: 0, scale: 1.05, duration: 0.8, ease: 'power2.out' }, 22.1);
+    tl.fromTo('.suite-tool-card',
+      { y: 30, autoAlpha: 0, scale: 0.9 },
+      { y: 0, autoAlpha: 1, scale: 1, stagger: 0.05, duration: 0.45, ease: 'back.out(1.8)' },
+      22.25
+    );
+    tl.to('#layer-overview', { autoAlpha: 0, duration: 0.2 }, 23.6);
+
+    // ── 6A VISUAL: COMPRESSOR (23.7s - 25.0s) ──
+    tl.to('#layer-compressor', { autoAlpha: 1, duration: 0.25 }, 23.7);
+    tl.set('#act-tag', { textContent: 'FEATURE 01 // CALIBRATED COMPRESSOR' }, 23.7);
+    tl.set('#v-title', { textContent: 'ANNUAL_AUDIT_REPORT.PDF · 14.2 MB' }, 23.7);
+    tl.to(heroStage, { rotateX: 4, rotateY: -6, scale: 1.06, duration: 0.7, ease: 'power2.out' }, 23.7);
+
+    tl.fromTo('#slider-fill', { width: '100%' }, { width: '35%', duration: 1.0, ease: 'power2.inOut' }, 23.8);
+    tl.fromTo('#slider-thumb', { left: '100%' }, { left: '35%', duration: 1.0, ease: 'power2.inOut' }, 23.8);
+
+    const compNum = { size: 14.2 };
+    tl.to(compNum, {
+      size: 0.84,
+      duration: 1.0,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        const el = $('#compress-size');
+        if (el) el.textContent = compNum.size < 1 ? (compNum.size * 1024).toFixed(0) + ' KB' : compNum.size.toFixed(1) + ' MB';
+      }
+    }, 23.8);
+    tl.fromTo('#compress-saved', { scale: 0.85 }, { scale: 1.15, repeat: 1, yoyo: true, duration: 0.25 }, 24.5);
+    tl.to('#layer-compressor', { autoAlpha: 0, duration: 0.2 }, 25.0);
+
+    // ── 6B VISUAL: CONVERTER (25.1s - 26.5s) ──
+    tl.set('#chip-merge', { display: 'none' }, 25.05);
+    tl.to('#layer-converter', { autoAlpha: 1, duration: 0.25 }, 25.1);
+    tl.set('#act-tag', { textContent: 'FEATURE 02 // INSTANT FORMAT CONVERTER' }, 25.1);
+    tl.set('#v-title', { textContent: 'OFFICE_DOCS ➔ UNIVERSAL PDF · LOCAL SIMD' }, 25.1);
+    tl.to(heroStage, { rotateX: -3, rotateY: 5, scale: 1.06, duration: 0.6, ease: 'power2.out' }, 25.1);
+
+    tl.fromTo('.format-chip:not(#chip-merge)', 
+      { y: 35, autoAlpha: 0, rotateX: 20 },
+      { y: 0, autoAlpha: 1, rotateX: 0, stagger: 0.08, duration: 0.45, ease: 'back.out(1.8)' },
+      25.15
+    );
+    tl.fromTo('#chip-arrow', { scale: 0.8, rotate: -25 }, { scale: 1.2, rotate: 0, duration: 0.5, ease: 'back.out(2)' }, 25.25);
+    tl.to('#chip-pdf', { rotateY: 18, z: 30, duration: 0.8, ease: 'sine.inOut' }, 25.3);
+    tl.to('#chip-img', { rotateY: -18, z: 30, duration: 0.8, ease: 'sine.inOut' }, 25.3);
+    tl.to('#layer-converter', { autoAlpha: 0, duration: 0.2 }, 26.5);
+
+    // ── 6C VISUAL: MERGE (26.6s - 27.5s) ──
+    tl.to('#layer-merger', { autoAlpha: 1, duration: 0.2 }, 26.6);
+    tl.set('#act-tag', { textContent: 'FEATURE 03 // MULTI-DOCUMENT MERGER' }, 26.6);
+    tl.set('#v-title', { textContent: 'BATCH COMBINER · ZERO DATA LEAKAGE' }, 26.6);
+    tl.to(heroStage, { rotateX: 2, rotateY: -3, scale: 1.05, duration: 0.5 }, 26.6);
+
+    tl.fromTo('#m-card-1', { x: -60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35, ease: 'power2.out' }, 26.6);
+    tl.fromTo('#m-card-2', { x: 60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35, ease: 'power2.out' }, 26.65);
+    tl.fromTo('#m-card-3', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: 'power2.out' }, 26.7);
+
+    // Cards fuse together at audio peak 27.0s
+    tl.to(['#m-card-1', '#m-card-2', '#m-card-3'], { scale: 0.85, autoAlpha: 0, duration: 0.15, ease: 'power2.in' }, 26.95);
+    tl.fromTo('#merged-output', { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1.05, duration: 0.3, ease: 'back.out(2.2)' }, 27.0);
+    tl.to(glow, { opacity: 0.8, duration: 0.2, yoyo: true, repeat: 1 }, 27.0);
+    tl.to('#layer-merger', { autoAlpha: 0, duration: 0.2 }, 27.5);
+
+    // ── 6D VISUAL: RESIZE (27.5s - 28.5s) ──
+    tl.to('#layer-resizer', { autoAlpha: 1, duration: 0.2 }, 27.5);
+    tl.set('#act-tag', { textContent: 'FEATURE 04 // DYNAMIC RESIZE & SCALE' }, 27.5);
+    tl.set('#v-title', { textContent: 'DOCUMENT CANVASES · DYNAMIC DPI RESCALING' }, 27.5);
+    tl.to(heroStage, { rotateX: -2, rotateY: 4, scale: 1.06, duration: 0.5 }, 27.5);
+
+    tl.fromTo('#resize-box', { scale: 1.12 }, { scale: 0.92, duration: 0.7, ease: 'power2.inOut' }, 27.55);
+    tl.set('#res-dims', { textContent: '2480 × 3508 px' }, 27.5);
+    tl.set('#res-dims', { textContent: '2100 × 2970 px' }, 27.8);
+    tl.set('#res-dims', { textContent: '1920 × 1080 px' }, 28.0);
+    tl.to('#layer-resizer', { autoAlpha: 0, duration: 0.2 }, 28.5);
+
+    // ── 6E VISUAL: SCANNER (28.6s - 29.6s) ──
+    tl.to('#layer-scanner', { autoAlpha: 1, duration: 0.2 }, 28.6);
+    tl.set('#act-tag', { textContent: 'FEATURE 05 // SMART HARDWARE SCANNER' }, 28.6);
+    tl.set('#v-title', { textContent: 'DOCUMENT_CAMERA.RAW · AUTO EDGE QUAD' }, 28.6);
+    tl.to(heroStage, { rotateX: -3, rotateY: 6, scale: 1.07, duration: 0.6, ease: 'power2.out' }, 28.6);
+
+    tl.fromTo('#paper-sheet', 
+      { rotate: -6, scale: 0.92, autoAlpha: 0 },
+      { rotate: 0, scale: 1, autoAlpha: 1, duration: 0.45, ease: 'power3.out' },
+      28.65
+    );
+    tl.to('.scan-corner', { autoAlpha: 1, stagger: 0.05, duration: 0.2, ease: 'back.out(2)' }, 28.75);
+    tl.to('#scan-beam', { autoAlpha: 1, duration: 0.05 }, 28.8);
+    tl.fromTo('#scan-beam', { top: '0%' }, { top: '100%', duration: 0.65, ease: 'power1.inOut' }, 28.8);
+    tl.to('#scan-beam', { autoAlpha: 0, duration: 0.1 }, 29.45);
+    tl.to('#layer-scanner', { autoAlpha: 0, duration: 0.2 }, 29.6);
+
+    // ── 6F VISUAL: ON YOUR DEVICE (29.7s - 30.6s) ──
+    tl.to('#layer-shield', { autoAlpha: 1, duration: 0.3 }, 29.7);
+    tl.set('#act-tag', { textContent: 'AIRPLANE MODE // 100% ON-DEVICE' }, 29.7);
+    tl.set('#v-title', { textContent: 'SANDBOXED MEMORY · ZERO OUTBOUND PACKETS' }, 29.7);
+    tl.set('#v-status', { textContent: 'SECURE ENCLAVE', style: 'color: var(--green)' }, 29.7);
+    tl.to(heroStage, { rotateX: 5, rotateY: -8, scale: 1.08, duration: 0.7, ease: 'power2.out' }, 29.7);
+    tl.to(glow, { opacity: 0.9, duration: 0.4, yoyo: true, repeat: 1 }, 29.9);
+
+    // ── 6G VISUAL: NOTHING UPLOADED / NEVER LEAVE (30.7s - 33.8s) ──
+    tl.set('#act-tag', { textContent: 'ABSOLUTE PRIVACY GUARANTEED' }, 30.7);
+    tl.set('#v-title', { textContent: 'ZERO CLOUD · ZERO LOGS · ZERO ACCOUNT' }, 30.7);
+    tl.to(heroStage, { rotateX: 0, rotateY: 0, scale: 1.1, duration: 0.8, ease: 'power3.out' }, 30.8);
+    tl.fromTo('#lock-shield-elem', { scale: 0.95 }, { scale: 1.15, repeat: 1, yoyo: true, duration: 0.35, ease: 'back.out(2)' }, 31.0);
+    tl.fromTo('#lock-shield-elem', { scale: 1.0 }, { scale: 1.18, repeat: 1, yoyo: true, duration: 0.35, ease: 'back.out(2)' }, 32.4);
+
+    // ==========================================
+    // SCENE 7: GRAND CLIMAX & BRAND REVEAL (34.0s - 37.7s)
+    // VO: "Paperweight for Windows and Android, free."
+    // (Top reel captions cleared so the iconic clamp logo takes full focus)
+    // ==========================================
+    tl.to(heroStage, { autoAlpha: 0, scale: 0.8, z: -150, duration: 0.6, ease: 'power3.in' }, 33.6);
+
+    tl.set('#act-tag', { textContent: 'PAPERWEIGHT · AVAILABLE NOW' }, 33.8);
+    tl.to('#brand-climax', { autoAlpha: 1, duration: 0.5 }, 33.8);
+
+    tl.to(world, { z: 90, duration: 2.0, ease: 'power3.out' }, 33.8);
+    tl.fromTo('#brand-logo-anim', 
+      { y: -300, scale: 2.0, autoAlpha: 0 },
+      { y: 0, scale: 1, autoAlpha: 1, duration: 0.8, ease: 'bounce.out' },
+      34.0
+    );
+
+    tl.to(glow, { opacity: 1, scale: 1.4, duration: 0.6, ease: 'power2.out' }, 34.3);
+    tl.fromTo('.brand-title', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power4.out' }, 34.4);
+    tl.fromTo('.brand-tagline', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 34.6);
+    tl.fromTo('.brand-pill', 
+      { autoAlpha: 0, y: 20 },
+      { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.5, ease: 'power4.out' },
+      34.8
+    );
+
+    tl.to({}, { duration: 3.0 }, 34.8);
+
+    tl.eventCallback('onComplete', () => {
+      vo.currentTime = 0;
+      vo.play().catch(()=>{});
+      tl.play(0);
+    });
+
+    
+    // Video Player Timeline Controls
+    const vBtnPlay = $('#v-btn-play');
+    const vIconPlay = $('#v-icon-play');
+    const vIconPause = $('#v-icon-pause');
+    const vBtnRestart = $('#v-btn-restart');
+    const vBtnSound = $('#v-btn-sound');
+    const vIconSoundOn = $('#v-icon-sound-on');
+    const vIconSoundOff = $('#v-icon-sound-off');
+    const vTimeCurr = $('#v-time-curr');
+    const vTimeTotal = $('#v-time-total');
+    const vProgFill = $('#v-prog-fill');
+    const vProgThumb = $('#v-prog-thumb');
+    const vScrubInput = $('#v-scrub-input');
+
+    let isScrubbing = false;
+
+    function formatTime(s) {
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${m}:${sec < 10 ? '0' : ''}${sec}`;
+    }
+
+    if (vTimeTotal) vTimeTotal.textContent = formatTime(DURATION);
+
+    function updateVideoBar(t) {
+      const pct = Math.min(100, Math.max(0, (t / DURATION) * 100));
+      if (vProgFill) vProgFill.style.width = pct + '%';
+      if (vProgThumb) vProgThumb.style.left = pct + '%';
+      if (vTimeCurr) vTimeCurr.textContent = formatTime(t);
+      if (!isScrubbing && vScrubInput) vScrubInput.value = String((t / DURATION) * 1000);
+
+      if (tl.paused()) {
+        if (vIconPlay) vIconPlay.style.display = 'block';
+        if (vIconPause) vIconPause.style.display = 'none';
+      } else {
+        if (vIconPlay) vIconPlay.style.display = 'none';
+        if (vIconPause) vIconPause.style.display = 'block';
+      }
+    }
+
+    function updateTyping(t) {
+      const q = "xyzcompressor.com";
+      if (t < 5.2) {
+        searchInput.textContent = '';
+      } else if (t >= 5.2 && t <= 6.6) {
+        const p = (t - 5.2) / 1.4;
+        searchInput.textContent = q.slice(0, Math.max(1, Math.floor(p * q.length)));
+      } else {
+        searchInput.textContent = q;
+      }
+    }
+
+    function frame() {
+      const t = tl.time();
+      updateTyping(t);
+      updateVideoBar(t);
+      renderBg(t);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    function startPlayback() {
+      vo.currentTime = tl.time();
+      vo.play().then(() => {
+        audioToggle.classList.add('active');
+        audioLabel.textContent = 'Playing';
+      }).catch(e => console.log('Audio ready on click:', e));
+      tl.play();
+      updateVideoBar(tl.time());
+    }
+
+    const toggle = () => {
+      if (tl.paused()) {
+        tl.play();
+        vo.currentTime = tl.time();
+        vo.play().catch(()=>{});
+        audioToggle.classList.add('active');
+        audioLabel.textContent = 'Playing';
+      } else {
+        tl.pause();
+        vo.pause();
+        audioToggle.classList.remove('active');
+        audioLabel.textContent = 'Sound Muted';
+      }
+      updateVideoBar(tl.time());
+    };
+
+    if (vBtnPlay) vBtnPlay.addEventListener('click', toggle);
+    if (audioToggle) audioToggle.addEventListener('click', toggle);
+
+    if (vBtnRestart) {
+      vBtnRestart.addEventListener('click', () => {
+        tl.time(0);
+        vo.currentTime = 0;
+        tl.play();
+        vo.play().catch(()=>{});
+        updateVideoBar(0);
+      });
+    }
+
+    if (vBtnSound) {
+      vBtnSound.addEventListener('click', () => {
+        vo.muted = !vo.muted;
+        if (vo.muted) {
+          vIconSoundOn.style.display = 'none';
+          vIconSoundOff.style.display = 'block';
+          audioToggle.classList.remove('active');
+          audioLabel.textContent = 'Sound Muted';
+        } else {
+          vIconSoundOn.style.display = 'block';
+          vIconSoundOff.style.display = 'none';
+          audioToggle.classList.add('active');
+          audioLabel.textContent = 'Playing';
+        }
+      });
+    }
+
+    if (vScrubInput) {
+      vScrubInput.addEventListener('input', () => {
+        isScrubbing = true;
+        const t = (parseFloat(vScrubInput.value) / 1000) * DURATION;
+        tl.time(t);
+        vo.currentTime = t;
+        updateTyping(t);
+        updateVideoBar(t);
+      });
+      vScrubInput.addEventListener('change', () => { isScrubbing = false; });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space') { e.preventDefault(); toggle(); }
+      if (e.key === 'ArrowRight') {
+        const nextT = Math.min(DURATION, tl.time() + 2);
+        tl.time(nextT); vo.currentTime = nextT;
+      }
+      if (e.key === 'ArrowLeft') {
+        const prevT = Math.max(0, tl.time() - 2);
+        tl.time(prevT); vo.currentTime = prevT;
+      }
+    });
+
+    setInterval(() => {
+      if (!tl.paused() && !vo.paused) {
+        const delta = Math.abs(vo.currentTime - tl.time());
+        if (delta > 0.15) {
+          tl.time(vo.currentTime);
+        }
+      }
+    }, 400);
+
+    window.OPENER = {
+      tl,
+      seek: (t) => {
+        tl.pause(t);
+        updateTyping(t);
+        updateVideoBar(t);
+        if (gsap.ticker.tick) gsap.ticker.tick();
+        renderBg(t);
+      }
+    };
+
+
+    document.fonts.ready.then(() => {
+      if (!Q.has('clean')) {
+        startPlayback();
+      }
+    });
+
+  </script>
+</body>
+</html>

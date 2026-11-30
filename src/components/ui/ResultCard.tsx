@@ -14,6 +14,7 @@ import { formatBytes } from '../../core/files/validation';
 import { downloadBlob, saveMultipleBlobs, isMobileApp } from '../../core/processors/download';
 import { Button } from './Button';
 import { Badge } from './Badge';
+import { OnlineAppRecommendation } from './OnlineAppRecommendation';
 
 export interface ResultCardProps {
   result: BatchResult;
@@ -152,6 +153,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({
           )}
         </div>
       </div>
+
+      {/* Online Mode: Recommend downloading the standalone desktop/mobile app */}
+      <OnlineAppRecommendation className="mt-4" />
     </div>
   );
 };

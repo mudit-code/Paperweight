@@ -24,6 +24,7 @@ import { toUserFacingError, type UserFacingError } from '../../core/errors';
 import { isMobileApp, downloadBlob } from '../../core/processors/download';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
+import { OnlineAppRecommendation } from '../../components/ui/OnlineAppRecommendation';
 import { ClearWarningBanner } from '../../components/ui/ClearWarningBanner';
 
 // Set up worker source in browser environment
@@ -813,6 +814,9 @@ export const PdfMergeShowcase: React.FC<PdfMergeShowcaseProps> = ({
                   Open
                 </Button>
               </div>
+
+              {/* Online Mode: Recommend downloading the standalone desktop/mobile app */}
+              <OnlineAppRecommendation className="mt-3" />
             </div>
           ) : isMobile ? (
             /* Output Name Card (Mobile only) */
